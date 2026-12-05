@@ -3,10 +3,10 @@ import Aviso from '../../componentes/moleculas/Aviso'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
 import { useAgregarAlCarrito } from '../../hooks/useAgregarAlCarrito'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 
 function Ofertas() {
-  const { datos, cargando, error, recargar } = useCargar(() => Promise.all([listarOfertas(), listarCategorias()]))
+  const { datos, cargando, error, recargar } = useCargar(() => Promise.all([listarOfertas(), listarCategorias()]), { refrescarCada: REFRESCO.normal })
   const { aviso, agregar, cerrarAviso } = useAgregarAlCarrito()
 
   return (

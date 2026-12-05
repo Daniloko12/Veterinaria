@@ -7,7 +7,7 @@ import Aviso from '../../componentes/moleculas/Aviso'
 import EncabezadoPagina from '../../componentes/moleculas/EncabezadoPagina'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import InsigniaEstado from '../../componentes/moleculas/InsigniaEstado'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import { useSesion } from '../../hooks/useSesion'
 import type { EstadoOrden, Orden } from '../../tipos'
 import { formatearFecha, formatearPrecio } from '../../utilidades/formato'
@@ -17,7 +17,7 @@ type FiltroEstado = 'todas' | EstadoOrden
 // GET /api/ordenes (ms-ordenes): administrador y recepcionista
 function Ordenes() {
   const { esAdmin } = useSesion()
-  const { datos, cargando, error, recargar } = useCargar(listarOrdenes)
+  const { datos, cargando, error, recargar } = useCargar(listarOrdenes, { refrescarCada: REFRESCO.normal })
   const [filtro, setFiltro] = useState<FiltroEstado>('todas')
   const [aviso, setAviso] = useState<{ tipo: string; mensaje: string } | null>(null)
 

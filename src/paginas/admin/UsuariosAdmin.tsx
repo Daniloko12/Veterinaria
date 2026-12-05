@@ -8,7 +8,7 @@ import Insignia from '../../componentes/atomos/Insignia'
 import Aviso from '../../componentes/moleculas/Aviso'
 import EncabezadoPagina from '../../componentes/moleculas/EncabezadoPagina'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import { useSesion } from '../../hooks/useSesion'
 import type { Usuario } from '../../tipos'
 
@@ -16,7 +16,7 @@ import type { Usuario } from '../../tipos'
 function UsuariosAdmin() {
   const location = useLocation()
   const { sesion } = useSesion()
-  const { datos, cargando, error, recargar } = useCargar(listarUsuarios)
+  const { datos, cargando, error, recargar } = useCargar(listarUsuarios, { refrescarCada: REFRESCO.normal })
   const usuarios = datos ?? []
   const [aviso, setAviso] = useState<{ tipo: string; mensaje: string } | null>(() => {
     const mensaje = (location.state as { aviso?: string } | null)?.aviso

@@ -8,15 +8,16 @@ import Insignia from '../../componentes/atomos/Insignia'
 import Aviso from '../../componentes/moleculas/Aviso'
 import EncabezadoPagina from '../../componentes/moleculas/EncabezadoPagina'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import type { Producto } from '../../tipos'
 import { formatearPrecio } from '../../utilidades/formato'
 import { esStockCritico, normalizarTexto } from '../../utilidades/productos'
+import Imagen from '../../componentes/atomos/Imagen'
 
 // Listado de productos del administrador (Leer + Eliminar del CRUD) con GET y DELETE /api/productos
 function ProductosAdmin() {
   const location = useLocation()
-  const { datos, cargando, error, recargar } = useCargar(listarProductos)
+  const { datos, cargando, error, recargar } = useCargar(listarProductos, { refrescarCada: REFRESCO.normal })
   const [busqueda, setBusqueda] = useState('')
   const [aviso, setAviso] = useState<{ tipo: string; mensaje: string } | null>(() => {
     const mensaje = (location.state as { aviso?: string } | null)?.aviso
@@ -92,7 +93,7 @@ function ProductosAdmin() {
               <tr key={producto.id}>
                 <td>{producto.codigo}</td>
                 <td>
-                  <img src={producto.imagen} alt="" className="miniatura" />
+                  <Imagen src={producto.imagen} alt="" className="miniatura" />
                 </td>
                 <td>
                   <Link to={`/admin/productos/${producto.id}`}>{producto.nombre}</Link>

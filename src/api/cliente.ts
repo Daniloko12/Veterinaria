@@ -61,13 +61,15 @@ export async function pedir<T>(url: string, { metodo = 'GET', cuerpo, conToken =
 
 async function enviar(url: string, metodo: Metodo, cuerpo: unknown, token: string | null): Promise<Response> {
   const encabezados: Record<string, string> = {}
-  if (cuerpo !== undefined) encabezados['Content-Type'] = 'application/json'
+  // Un archivo (FormData) se envía como multipart/form-data: el navegador pone el encabezado solo
+  const esArchivo = typeof FormData !== 'undefined' && cuerpo instanceof FormData
+  if (cuerpo !== undefined && !esArchivo) encabezados['Content-Type'] = 'application/json'
   if (token) encabezados.Authorization = `Bearer ${token}`
   try {
     return await fetch(url, {
       method: metodo,
       headers: encabezados,
-      body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+      body: cuerpo === undefined ? undefined : esArchivo ? (cuerpo as FormData) : JSON.stringify(cuerpo),
     })
   } catch {
     throw new ErrorApi(0, 'No se pudo conectar con el servidor. Revisa que el backend esté encendido.')
@@ -126,6 +128,7 @@ async function pedirTokensNuevos(): Promise<boolean> {
 function mensajePorEstado(estado: number): string {
   if (estado === 403) return 'No tienes permiso para realizar esta acción'
   if (estado === 404) return 'No se encontró lo que buscas'
+  if (estado === 413) return 'El archivo es demasiado grande'
   // 502/503/504: el gateway no encontró el microservicio en Eureka o este no respondió
   if (estado >= 502 && estado <= 504) return 'El servicio no está disponible en este momento. Intenta nuevamente en unos segundos.'
   return 'Ocurrió un error en el servidor'

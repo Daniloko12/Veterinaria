@@ -7,13 +7,14 @@ import BotonEnlace from '../../componentes/atomos/BotonEnlace'
 import Aviso from '../../componentes/moleculas/Aviso'
 import EncabezadoPagina from '../../componentes/moleculas/EncabezadoPagina'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import type { Categoria } from '../../tipos'
+import Imagen from '../../componentes/atomos/Imagen'
 
 // CRUD de categorías con /api/categorias (ms-productos), solo administrador
 function CategoriasAdmin() {
   const location = useLocation()
-  const { datos, cargando, error, recargar } = useCargar(listarCategorias)
+  const { datos, cargando, error, recargar } = useCargar(listarCategorias, { refrescarCada: REFRESCO.normal })
   const categorias = datos ?? []
   const [aviso, setAviso] = useState<{ tipo: string; mensaje: string } | null>(() => {
     const mensaje = (location.state as { aviso?: string } | null)?.aviso
@@ -62,7 +63,7 @@ function CategoriasAdmin() {
               return (
                 <tr key={categoria.id}>
                   <td>
-                    <img src={categoria.imagen} alt="" className="miniatura" />
+                    <Imagen src={categoria.imagen} alt="" className="miniatura" />
                   </td>
                   <td>{categoria.nombre}</td>
                   <td className="small">{categoria.descripcion}</td>

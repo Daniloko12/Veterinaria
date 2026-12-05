@@ -3,6 +3,7 @@ import Boton from '../atomos/Boton'
 import BotonEnlace from '../atomos/BotonEnlace'
 import Insignia from '../atomos/Insignia'
 import Precio from '../atomos/Precio'
+import Imagen from '../atomos/Imagen'
 
 interface CardProductoProps {
   producto: Producto
@@ -21,7 +22,7 @@ function CardProducto({ producto, categoria, onAgregar }: CardProductoProps) {
         <Insignia texto={`-${producto.descuento}%`} color="danger" clase="position-absolute top-0 start-0 m-2" />
       )}
 
-      <img src={producto.imagen} className="card-img-top" alt={producto.nombre} />
+      <Imagen src={producto.imagen} className="card-img-top" alt={producto.nombre} />
 
       <div className="card-body d-flex flex-column">
         {categoria && <small className="text-muted text-uppercase">{categoria}</small>}

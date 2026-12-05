@@ -9,10 +9,11 @@ import Precio from '../../componentes/atomos/Precio'
 import Aviso from '../../componentes/moleculas/Aviso'
 import EncabezadoPagina from '../../componentes/moleculas/EncabezadoPagina'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import { formatearPrecio } from '../../utilidades/formato'
 import { esStockCritico } from '../../utilidades/productos'
 import { productosMasVendidos } from '../../utilidades/reportes'
+import Imagen from '../../componentes/atomos/Imagen'
 
 // Producto (ms-productos) + sus ventas calculadas con las órdenes (ms-ordenes)
 async function cargarProducto(id: number) {
@@ -32,7 +33,7 @@ function DetalleProductoAdmin() {
   const [aviso, setAviso] = useState<string | null>(
     () => (location.state as { aviso?: string } | null)?.aviso ?? null,
   )
-  const { datos, cargando, error, recargar } = useCargar(() => cargarProducto(Number(id)))
+  const { datos, cargando, error, recargar } = useCargar(() => cargarProducto(Number(id)), { refrescarCada: REFRESCO.normal })
 
   if (!datos) {
     return <EstadoCarga cargando={cargando} error={error} onReintentar={recargar} />
@@ -71,7 +72,7 @@ function DetalleProductoAdmin() {
         <div className="card-body">
           <div className="row g-4">
             <div className="col-md-4">
-              <img src={producto.imagen} alt={producto.nombre} className="img-fluid rounded border" />
+              <Imagen src={producto.imagen} alt={producto.nombre} className="img-fluid rounded border" />
             </div>
             <div className="col-md-8">
               <dl className="row mb-0">

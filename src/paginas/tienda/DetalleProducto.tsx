@@ -10,7 +10,8 @@ import Aviso from '../../componentes/moleculas/Aviso'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
 import { useAgregarAlCarrito } from '../../hooks/useAgregarAlCarrito'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
+import Imagen from '../../componentes/atomos/Imagen'
 
 interface VistaDetalleProps {
   id: number
@@ -29,7 +30,7 @@ async function cargarDetalle(id: number) {
 }
 
 function VistaDetalle({ id }: VistaDetalleProps) {
-  const { datos, cargando, error, recargar } = useCargar(() => cargarDetalle(id))
+  const { datos, cargando, error, recargar } = useCargar(() => cargarDetalle(id), { refrescarCada: REFRESCO.normal })
   const [cantidad, setCantidad] = useState(1)
   const { aviso, agregar, cerrarAviso } = useAgregarAlCarrito()
 
@@ -75,7 +76,7 @@ function VistaDetalle({ id }: VistaDetalleProps) {
 
       <div className="row g-4 mb-5">
         <div className="col-md-6">
-          <img src={producto.imagen} alt={producto.nombre} className="img-fluid rounded border bg-white imagen-detalle" />
+          <Imagen src={producto.imagen} alt={producto.nombre} className="img-fluid rounded border bg-white imagen-detalle" />
         </div>
         <div className="col-md-6">
           {producto.categoriaNombre && (

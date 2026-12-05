@@ -9,7 +9,7 @@ import Aviso from '../../componentes/moleculas/Aviso'
 import EncabezadoPagina from '../../componentes/moleculas/EncabezadoPagina'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import InsigniaEstado from '../../componentes/moleculas/InsigniaEstado'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import { formatearFecha, formatearPrecio } from '../../utilidades/formato'
 import { estaPagada } from '../../utilidades/ordenes'
 
@@ -35,7 +35,7 @@ function DetalleUsuario() {
   const [aviso, setAviso] = useState<string | null>(
     () => (location.state as { aviso?: string } | null)?.aviso ?? null,
   )
-  const { datos, cargando, error, recargar } = useCargar(() => cargarUsuario(Number(id)))
+  const { datos, cargando, error, recargar } = useCargar(() => cargarUsuario(Number(id)), { refrescarCada: REFRESCO.normal })
 
   if (!datos) {
     return <EstadoCarga cargando={cargando} error={error} onReintentar={recargar} />

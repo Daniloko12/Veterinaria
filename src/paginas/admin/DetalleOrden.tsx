@@ -9,7 +9,7 @@ import EncabezadoPagina from '../../componentes/moleculas/EncabezadoPagina'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import InsigniaEstado from '../../componentes/moleculas/InsigniaEstado'
 import BoletaOrden from '../../componentes/organismos/BoletaOrden'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import { ESTADOS_ORDEN, estaPagada, siguienteEstado } from '../../utilidades/ordenes'
 
 async function cargarOrden(id: number) {
@@ -27,7 +27,7 @@ interface VistaOrdenProps {
 
 // "Mostrar boleta" del panel: GET /api/ordenes/{id} y cambio de estado del despacho
 function VistaOrden({ id }: VistaOrdenProps) {
-  const { datos: orden, cargando, error, recargar } = useCargar(() => cargarOrden(id))
+  const { datos: orden, cargando, error, recargar } = useCargar(() => cargarOrden(id), { refrescarCada: REFRESCO.normal })
   const [aviso, setAviso] = useState<{ tipo: string; mensaje: string } | null>(null)
   const [guardando, setGuardando] = useState(false)
 

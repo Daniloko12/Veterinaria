@@ -3,14 +3,13 @@ import { listarCategorias, listarProductos } from '../../api/productosApi'
 import BotonEnlace from '../../componentes/atomos/BotonEnlace'
 import EncabezadoPagina from '../../componentes/moleculas/EncabezadoPagina'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import { formatearPrecio } from '../../utilidades/formato'
 import { inventarioPorCategoria, productosMasVendidos } from '../../utilidades/reportes'
 
 function ReportesProductos() {
   const { datos, cargando, error, recargar } = useCargar(() =>
-    Promise.all([listarProductos(), listarCategorias(), listarOrdenes()]),
-  )
+    Promise.all([listarProductos(), listarCategorias(), listarOrdenes()]), { refrescarCada: REFRESCO.normal })
 
   if (!datos) {
     return <EstadoCarga cargando={cargando} error={error} onReintentar={recargar} />

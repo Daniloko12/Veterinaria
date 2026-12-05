@@ -6,12 +6,12 @@ import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import FiltrosProductos from '../../componentes/organismos/FiltrosProductos'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
 import { useAgregarAlCarrito } from '../../hooks/useAgregarAlCarrito'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import { filtrarProductos, filtrosVacios, type FiltrosProductos as Filtros } from '../../utilidades/productos'
 
 function Productos() {
   // GET /api/productos y GET /api/categorias (ms-productos)
-  const { datos, cargando, error, recargar } = useCargar(() => Promise.all([listarProductos(), listarCategorias()]))
+  const { datos, cargando, error, recargar } = useCargar(() => Promise.all([listarProductos(), listarCategorias()]), { refrescarCada: REFRESCO.normal })
   const [searchParams, setSearchParams] = useSearchParams()
   const [otrosFiltros, setOtrosFiltros] = useState<Omit<Filtros, 'texto'>>(filtrosVacios)
   const { aviso, agregar, cerrarAviso } = useAgregarAlCarrito()

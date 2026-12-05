@@ -27,14 +27,18 @@ export interface Producto {
   categoriaNombre?: string
 }
 
+/** Artículo del blog (ms-blog) */
 export interface Novedad {
   id: number
   titulo: string
   resumen: string
+  /** Párrafos del artículo */
   contenido: string[]
   imagen: string
   fecha: string
   autor: string
+  /** false = borrador (solo lo ve el administrador) */
+  publicado: boolean
 }
 
 export interface Usuario {
@@ -69,8 +73,13 @@ export interface ItemCarrito {
   precio: number
   cantidad: number
   imagen: string
-  /** Stock disponible al momento de agregarlo (para no superar el máximo) */
+  /** Stock disponible (para no superar el máximo) */
   stock?: number
+  /** Precio sin descuento y porcentaje de descuento (los entrega ms-carrito) */
+  precioNormal?: number
+  descuento?: number
+  /** false si ya no hay stock suficiente para la cantidad pedida */
+  disponible?: boolean
 }
 
 export interface DatosCliente {
@@ -128,3 +137,54 @@ export interface Region {
 
 /** Mapa de errores de un formulario: un mensaje por campo */
 export type Errores<T> = Partial<Record<keyof T, string>>
+
+// ---------- Contacto (ms-contacto) ----------
+
+/** pendiente: espera respuesta del personal · respondida: le toca al cliente · cerrada: caso resuelto */
+export type EstadoConversacion = 'pendiente' | 'respondida' | 'cerrada'
+
+export interface MensajeContacto {
+  id: number
+  autor: 'cliente' | 'personal'
+  autorNombre: string
+  contenido: string
+  enviadoEn: string
+}
+
+export interface Conversacion {
+  id: number
+  /** Número del caso, por ejemplo CON-00003 */
+  numero: string
+  asunto: string
+  clienteNombre: string
+  clienteCorreo: string
+  /** true si el cliente tiene cuenta en la tienda */
+  clienteRegistrado: boolean
+  estado: EstadoConversacion
+  /** Mensajes sin leer para quien consulta (cliente o personal) */
+  noLeidos: number
+  ultimoMensaje: string
+  ultimoAutor: 'cliente' | 'personal' | ''
+  cantidadMensajes: number
+  creadaEn: string
+  actualizadaEn: string
+  /** Solo viene al abrir una conversación */
+  mensajes: MensajeContacto[] | null
+}
+
+export interface ResumenNoLeidos {
+  noLeidos: number
+  pendientes: number
+}
+
+// ---------- Imágenes (ms-imagenes) ----------
+
+export interface ImagenGuardada {
+  nombre: string
+  /** Lo que se guarda en el campo imagen: /api/imagenes/{nombre} */
+  url: string
+  nombreOriginal: string
+  tipo: string
+  tamano: number
+  creadaEn: string
+}

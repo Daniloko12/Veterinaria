@@ -6,7 +6,7 @@ import BotonEnlace from '../../componentes/atomos/BotonEnlace'
 import Aviso from '../../componentes/moleculas/Aviso'
 import EncabezadoPagina from '../../componentes/moleculas/EncabezadoPagina'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import { useSesion } from '../../hooks/useSesion'
 import type { Producto } from '../../tipos'
 
@@ -14,7 +14,7 @@ import type { Producto } from '../../tipos'
 // GET /api/productos/criticos y PATCH /api/productos/{id}/stock (administrador y recepcionista)
 function ProductosCriticos() {
   const { esAdmin } = useSesion()
-  const { datos: criticos, cargando, error, recargar } = useCargar(listarProductosCriticos)
+  const { datos: criticos, cargando, error, recargar } = useCargar(listarProductosCriticos, { refrescarCada: REFRESCO.normal })
   const [cantidades, setCantidades] = useState<Record<number, string>>({})
   const [aviso, setAviso] = useState<{ tipo: string; mensaje: string } | null>(null)
 

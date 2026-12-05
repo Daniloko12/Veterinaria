@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Categoria } from '../../tipos'
+import Imagen from '../atomos/Imagen'
 
 interface CardCategoriaProps {
   categoria: Categoria
@@ -14,7 +15,7 @@ function CardCategoria({ categoria, cantidadProductos, activa = false }: CardCat
       className={`card h-100 text-decoration-none card-categoria ${activa ? 'border-primary border-2' : ''}`.trim()}
       aria-current={activa ? 'page' : undefined}
     >
-      <img src={categoria.imagen} className="card-img-top" alt="" />
+      <Imagen src={categoria.imagen} className="card-img-top" alt="" />
       <div className="card-body text-center">
         <h3 className="h6 card-title mb-1">{categoria.nombre}</h3>
         <small className="text-muted">

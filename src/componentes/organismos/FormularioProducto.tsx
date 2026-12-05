@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react'
-import { imagenesDisponibles } from '../../datos/datosIniciales'
 import type { Categoria, Errores, Producto } from '../../tipos'
 import { tieneErrores, validarProducto, type DatosProductoFormulario } from '../../utilidades/validaciones'
 import Boton from '../atomos/Boton'
 import BotonEnlace from '../atomos/BotonEnlace'
 import CampoFormulario from '../moleculas/CampoFormulario'
 import CampoSelect from '../moleculas/CampoSelect'
+import SelectorImagen from '../moleculas/SelectorImagen'
 
 interface FormularioProductoProps {
   categorias: Categoria[]
@@ -26,7 +26,7 @@ function aFormulario(producto?: Producto): DatosProductoFormulario {
     stock: producto ? String(producto.stock) : '',
     stockCritico: producto ? String(producto.stockCritico) : '5',
     categoriaId: producto ? String(producto.categoriaId) : '',
-    imagen: producto?.imagen ?? imagenesDisponibles[0].ruta,
+    imagen: producto?.imagen ?? '',
   }
 }
 
@@ -165,22 +165,14 @@ function FormularioProducto({ categorias, producto, onGuardar, rutaCancelar }: F
             requerido
           />
         </div>
-        <div className="col-md-6">
-          <CampoSelect
-            id="producto-imagen"
-            etiqueta="Imagen"
-            valor={datos.imagen}
-            alCambiar={(valor) => actualizar('imagen', valor)}
-            opciones={imagenesDisponibles.map((imagen) => ({ valor: imagen.ruta, texto: imagen.nombre }))}
-            error={errores.imagen}
-            requerido
-          />
-        </div>
       </div>
 
-      <div className="mb-3">
-        <img src={datos.imagen} alt="Vista previa de la imagen" className="vista-previa border rounded" />
-      </div>
+      <SelectorImagen
+        id="producto-imagen"
+        valor={datos.imagen}
+        alCambiar={(valor) => actualizar('imagen', valor)}
+        error={errores.imagen}
+      />
 
       <div className="d-flex gap-2">
         <Boton

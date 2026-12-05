@@ -5,12 +5,12 @@ import CardCategoria from '../../componentes/moleculas/CardCategoria'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
 import { useAgregarAlCarrito } from '../../hooks/useAgregarAlCarrito'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 
 // Vista de categorias. Con /categorias/:id muestra los productos de esa categoria.
 function Categorias() {
   const { id } = useParams()
-  const { datos, cargando, error, recargar } = useCargar(() => Promise.all([listarCategorias(), listarProductos()]))
+  const { datos, cargando, error, recargar } = useCargar(() => Promise.all([listarCategorias(), listarProductos()]), { refrescarCada: REFRESCO.normal })
   const { aviso, agregar, cerrarAviso } = useAgregarAlCarrito()
 
   if (!datos) {

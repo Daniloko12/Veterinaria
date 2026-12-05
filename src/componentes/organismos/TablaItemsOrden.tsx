@@ -1,6 +1,7 @@
 import type { ItemCarrito } from '../../tipos'
 import { calcularSubtotal } from '../../utilidades/carrito'
 import { formatearPrecio } from '../../utilidades/formato'
+import Imagen from '../atomos/Imagen'
 
 interface TablaItemsOrdenProps {
   items: ItemCarrito[]
@@ -24,7 +25,7 @@ function TablaItemsOrden({ items }: TablaItemsOrdenProps) {
           {items.map((item) => (
             <tr key={item.productoId}>
               <td>
-                <img src={item.imagen} alt="" className="miniatura" />
+                <Imagen src={item.imagen} alt="" className="miniatura" />
               </td>
               <td>{item.nombre}</td>
               <td>{formatearPrecio(item.precio)}</td>
