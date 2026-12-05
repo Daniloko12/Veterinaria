@@ -1,6 +1,7 @@
 import type { ItemCarrito } from '../../tipos'
 import { calcularSubtotal } from '../../utilidades/carrito'
 import { formatearPrecio } from '../../utilidades/formato'
+import Imagen from '../atomos/Imagen'
 
 interface FilaCarritoProps {
   item: ItemCarrito
@@ -12,10 +13,28 @@ function FilaCarrito({ item, onCambiarCantidad, onQuitar }: FilaCarritoProps) {
   return (
     <tr>
       <td>
-        <img src={item.imagen} alt="" className="miniatura" />
+        <Imagen src={item.imagen} alt="" className="miniatura" />
       </td>
-      <td>{item.nombre}</td>
-      <td>{formatearPrecio(item.precio)}</td>
+      <td>
+        {item.nombre}
+        {item.disponible === false && (
+          <div className="small text-danger">
+            {item.stock === 0 ? 'Agotado' : `Solo quedan ${item.stock ?? 0} unidades`}
+          </div>
+        )}
+      </td>
+      <td>
+        {item.descuento ? (
+          <>
+            <span className="text-decoration-line-through text-muted small d-block">
+              {formatearPrecio(item.precioNormal ?? item.precio)}
+            </span>
+            {formatearPrecio(item.precio)}
+          </>
+        ) : (
+          formatearPrecio(item.precio)
+        )}
+      </td>
       <td>
         <div className="d-flex align-items-center gap-1">
           <button
@@ -33,6 +52,7 @@ function FilaCarrito({ item, onCambiarCantidad, onQuitar }: FilaCarritoProps) {
             type="button"
             className="btn btn-outline-secondary btn-sm"
             onClick={() => onCambiarCantidad(item.productoId, item.cantidad + 1)}
+            disabled={item.stock !== undefined && item.cantidad >= item.stock}
             aria-label={`Aumentar cantidad de ${item.nombre}`}
           >
             +

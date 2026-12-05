@@ -11,7 +11,19 @@ import { useCarrito } from '../../hooks/useCarrito'
 import { formatearPrecio } from '../../utilidades/formato'
 
 function Carrito() {
-  const { items, total, cantidadTotal, cambiarCantidad, quitarProducto, vaciarCarrito } = useCarrito()
+  const {
+    items,
+    total,
+    cantidadTotal,
+    guardadoEnCuenta,
+    preciosActualizados,
+    avisos,
+    descartarAvisos,
+    cambiarCantidad,
+    quitarProducto,
+    vaciarCarrito,
+  } = useCarrito()
+  const sinStock = items.filter((item) => item.disponible === false)
   const { aviso, agregar, cerrarAviso } = useAgregarAlCarrito()
   // Sugerencias: si la API no responde, simplemente no se muestran
   const { datos: productos } = useCargar(listarProductos)
@@ -23,7 +35,28 @@ function Carrito() {
 
   return (
     <div className="container">
-      <h1 className="h2 mb-3">Carrito de compras</h1>
+      <h1 className="h2 mb-1">Carrito de compras</h1>
+      <p className="text-muted small mb-3">
+        {guardadoEnCuenta
+          ? 'Tu carrito queda guardado en tu cuenta: lo verás desde cualquier computador. Los precios se revisan solos.'
+          : 'Tu carrito se guarda en este navegador. Inicia sesión para guardarlo en tu cuenta.'}
+      </p>
+
+      {avisos.length > 0 && (
+        <div className="alert alert-warning d-flex justify-content-between align-items-start gap-2" role="status">
+          <ul className="mb-0 ps-3">
+            {avisos.map((texto) => (
+              <li key={texto}>{texto}</li>
+            ))}
+          </ul>
+          <button type="button" className="btn-close" aria-label="Cerrar avisos" onClick={descartarAvisos} />
+        </div>
+      )}
+      {!preciosActualizados && avisos.length === 0 && (
+        <p className="alert alert-warning small">
+          No pudimos confirmar los precios porque el catálogo no responde. Se muestran los últimos guardados.
+        </p>
+      )}
 
       <div className="row g-4">
         <div className="col-lg-8">
@@ -43,10 +76,15 @@ function Carrito() {
                 <strong>{formatearPrecio(total)}</strong>
               </p>
               <div className="d-grid gap-2">
+                {sinStock.length > 0 && (
+                  <p className="small text-danger mb-0">
+                    Ajusta la cantidad de los productos sin stock suficiente para poder comprar.
+                  </p>
+                )}
                 <Boton
                   texto="Comprar ahora"
                   variante="success"
-                  deshabilitado={items.length === 0}
+                  deshabilitado={items.length === 0 || sinStock.length > 0}
                   onClick={() => navigate('/checkout')}
                 />
                 <Boton
