@@ -1,6 +1,7 @@
 import type { Novedad } from '../../tipos'
 import { formatearFecha } from '../../utilidades/formato'
 import BotonEnlace from '../atomos/BotonEnlace'
+import Imagen from '../atomos/Imagen'
 
 interface CardNovedadProps {
   novedad: Novedad
@@ -9,7 +10,7 @@ interface CardNovedadProps {
 function CardNovedad({ novedad }: CardNovedadProps) {
   return (
     <article className="card h-100 shadow-sm">
-      <img src={novedad.imagen} className="card-img-top imagen-novedad" alt={novedad.titulo} />
+      <Imagen src={novedad.imagen} className="card-img-top imagen-novedad" alt={novedad.titulo} />
       <div className="card-body d-flex flex-column">
         <small className="text-muted">{formatearFecha(novedad.fecha)}</small>
         <h3 className="card-title h5">{novedad.titulo}</h3>

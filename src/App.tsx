@@ -3,15 +3,18 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import LayoutAdmin from './componentes/plantillas/LayoutAdmin'
 import LayoutTienda from './componentes/plantillas/LayoutTienda'
 import RutaProtegida from './componentes/plantillas/RutaProtegida'
+import BlogAdmin from './paginas/admin/BlogAdmin'
 import CategoriasAdmin from './paginas/admin/CategoriasAdmin'
 import Dashboard from './paginas/admin/Dashboard'
 import DetalleOrden from './paginas/admin/DetalleOrden'
 import DetalleProductoAdmin from './paginas/admin/DetalleProductoAdmin'
 import DetalleUsuario from './paginas/admin/DetalleUsuario'
+import EditarArticulo from './paginas/admin/EditarArticulo'
 import EditarCategoria from './paginas/admin/EditarCategoria'
 import EditarProducto from './paginas/admin/EditarProducto'
 import EditarUsuario from './paginas/admin/EditarUsuario'
 import NuevaCategoria from './paginas/admin/NuevaCategoria'
+import NuevoArticulo from './paginas/admin/NuevoArticulo'
 import NuevoProducto from './paginas/admin/NuevoProducto'
 import NuevoUsuario from './paginas/admin/NuevoUsuario'
 import Ordenes from './paginas/admin/Ordenes'
@@ -30,9 +33,11 @@ import CompraExitosa from './paginas/tienda/CompraExitosa'
 import CompraFallida from './paginas/tienda/CompraFallida'
 import Contacto from './paginas/tienda/Contacto'
 import DetalleBlog from './paginas/tienda/DetalleBlog'
+import DetalleCompra from './paginas/tienda/DetalleCompra'
 import DetalleProducto from './paginas/tienda/DetalleProducto'
 import Inicio from './paginas/tienda/Inicio'
 import Login from './paginas/tienda/Login'
+import MisCompras from './paginas/tienda/MisCompras'
 import Nosotros from './paginas/tienda/Nosotros'
 import Ofertas from './paginas/tienda/Ofertas'
 import Productos from './paginas/tienda/Productos'
@@ -71,30 +76,43 @@ function App() {
           <Route path="/contacto" element={<Contacto />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/login" element={<Login />} />
+
+          {/* Cualquier usuario con sesión: sus propias compras */}
+          <Route element={<RutaProtegida roles={['cliente', 'recepcionista', 'administrador']} />}>
+            <Route path="/mis-compras" element={<MisCompras />} />
+            <Route path="/mis-compras/:id" element={<DetalleCompra />} />
+          </Route>
           <Route path="*" element={<NoEncontrada />} />
         </Route>
 
-        {/* Panel de administracion (solo rol administrador) */}
+        {/* Panel: administrador y recepcionista. El cliente no puede entrar. */}
         <Route path="/admin" element={<RutaProtegida />}>
           <Route element={<LayoutAdmin />}>
             <Route index element={<Dashboard />} />
             <Route path="ordenes" element={<Ordenes />} />
             <Route path="ordenes/:id" element={<DetalleOrden />} />
-            <Route path="productos" element={<ProductosAdmin />} />
-            <Route path="productos/nuevo" element={<NuevoProducto />} />
             <Route path="productos/criticos" element={<ProductosCriticos />} />
-            <Route path="productos/reportes" element={<ReportesProductos />} />
-            <Route path="productos/:id" element={<DetalleProductoAdmin />} />
-            <Route path="productos/:id/editar" element={<EditarProducto />} />
-            <Route path="categorias" element={<CategoriasAdmin />} />
-            <Route path="categorias/nueva" element={<NuevaCategoria />} />
-            <Route path="categorias/:id/editar" element={<EditarCategoria />} />
-            <Route path="usuarios" element={<UsuariosAdmin />} />
-            <Route path="usuarios/nuevo" element={<NuevoUsuario />} />
-            <Route path="usuarios/:id" element={<DetalleUsuario />} />
-            <Route path="usuarios/:id/editar" element={<EditarUsuario />} />
-            <Route path="reportes" element={<Reportes />} />
             <Route path="perfil" element={<Perfil />} />
+
+            {/* Solo administrador: catálogo, categorías, blog, usuarios y reportes */}
+            <Route element={<RutaProtegida roles={['administrador']} />}>
+              <Route path="productos" element={<ProductosAdmin />} />
+              <Route path="productos/nuevo" element={<NuevoProducto />} />
+              <Route path="productos/reportes" element={<ReportesProductos />} />
+              <Route path="productos/:id" element={<DetalleProductoAdmin />} />
+              <Route path="productos/:id/editar" element={<EditarProducto />} />
+              <Route path="categorias" element={<CategoriasAdmin />} />
+              <Route path="categorias/nueva" element={<NuevaCategoria />} />
+              <Route path="categorias/:id/editar" element={<EditarCategoria />} />
+              <Route path="blog" element={<BlogAdmin />} />
+              <Route path="blog/nuevo" element={<NuevoArticulo />} />
+              <Route path="blog/:id/editar" element={<EditarArticulo />} />
+              <Route path="usuarios" element={<UsuariosAdmin />} />
+              <Route path="usuarios/nuevo" element={<NuevoUsuario />} />
+              <Route path="usuarios/:id" element={<DetalleUsuario />} />
+              <Route path="usuarios/:id/editar" element={<EditarUsuario />} />
+              <Route path="reportes" element={<Reportes />} />
+            </Route>
             <Route path="*" element={<NoEncontrada />} />
           </Route>
         </Route>

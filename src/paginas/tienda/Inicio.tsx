@@ -1,3 +1,4 @@
+import { listarArticulos } from '../../api/blogApi'
 import { listarCategorias, listarProductos } from '../../api/productosApi'
 import BotonEnlace from '../../componentes/atomos/BotonEnlace'
 import Aviso from '../../componentes/moleculas/Aviso'
@@ -6,9 +7,8 @@ import CardNovedad from '../../componentes/moleculas/CardNovedad'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import Carrusel, { type Diapositiva } from '../../componentes/organismos/Carrusel'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
-import { obtenerNovedades } from '../../datos/blog'
 import { useAgregarAlCarrito } from '../../hooks/useAgregarAlCarrito'
-import { useCargar } from '../../hooks/useCargar'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 
 const diapositivas: Diapositiva[] = [
   {
@@ -35,8 +35,12 @@ const servicios = [
 ]
 
 function Inicio() {
-  const { datos, cargando, error, recargar } = useCargar(() => Promise.all([listarProductos(), listarCategorias()]))
-  const novedades = obtenerNovedades()
+  // Catálogo (ms-productos) y últimas publicaciones (ms-blog). Si el blog no responde, la página igual se muestra.
+  const { datos, cargando, error, recargar } = useCargar(() => Promise.all([listarProductos(), listarCategorias()]), {
+    refrescarCada: REFRESCO.normal,
+  })
+  const { datos: articulos } = useCargar(() => listarArticulos(), { refrescarCada: REFRESCO.normal })
+  const novedades = (articulos ?? []).slice(0, 3)
   const { aviso, agregar, cerrarAviso } = useAgregarAlCarrito()
 
   const [productos, categorias] = datos ?? [[], []]
@@ -96,9 +100,13 @@ function Inicio() {
         <ListaProductos productos={destacados} categorias={categorias} onAgregar={agregar} />
       </section>
 
+      {novedades.length > 0 && (
       <section className="mb-4">
-        <h2 className="h4 mb-3">Novedades del blog</h2>
-        <div className="row row-cols-1 row-cols-md-2 g-4">
+        <div className="d-flex justify-content-between align-items-center mb-3">
+          <h2 className="h4 mb-0">Novedades del blog</h2>
+          <BotonEnlace a="/blog" texto="Ver todas" variante="link" />
+        </div>
+        <div className="row row-cols-1 row-cols-md-3 g-4">
           {novedades.map((novedad) => (
             <div className="col" key={novedad.id}>
               <CardNovedad novedad={novedad} />
@@ -106,6 +114,7 @@ function Inicio() {
           ))}
         </div>
       </section>
+      )}
     </div>
   )
 }

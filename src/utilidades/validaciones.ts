@@ -291,3 +291,21 @@ export function validarTarjeta(datos: DatosTarjeta): Errores<DatosTarjeta> {
     cvv,
   })
 }
+
+export interface DatosArticuloFormulario {
+  titulo: string
+  resumen: string
+  contenido: string
+  imagen: string
+  autor: string
+}
+
+export function validarArticulo(datos: DatosArticuloFormulario): Errores<DatosArticuloFormulario> {
+  return limpiar<DatosArticuloFormulario>({
+    titulo: errorTextoObligatorio(datos.titulo, 'El título', 150),
+    resumen: errorTextoObligatorio(datos.resumen, 'El resumen', 300),
+    contenido: errorTextoObligatorio(datos.contenido, 'El contenido', 10000),
+    imagen: datos.imagen ? undefined : 'Seleccione una imagen',
+    autor: datos.autor.length > 100 ? 'El autor no puede superar 100 caracteres' : undefined,
+  })
+}

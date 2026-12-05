@@ -18,6 +18,7 @@ const seccionesPanel = [
   { a: '/admin/productos', texto: 'Productos', roles: ADMIN },
   { a: '/admin/productos/criticos', texto: 'Stock crítico', roles: PERSONAL },
   { a: '/admin/categorias', texto: 'Categorías', roles: ADMIN },
+  { a: '/admin/blog', texto: 'Blog', roles: ADMIN },
   { a: '/admin/usuarios', texto: 'Usuarios', roles: ADMIN },
   { a: '/admin/reportes', texto: 'Reportes', roles: ADMIN },
   { a: '/admin/perfil', texto: 'Perfil', roles: PERSONAL },

@@ -1,13 +1,24 @@
 import { Link, useParams } from 'react-router-dom'
+import { listarArticulos, obtenerArticulo } from '../../api/blogApi'
 import BotonEnlace from '../../componentes/atomos/BotonEnlace'
-import { obtenerNovedadPorId, obtenerNovedades } from '../../datos/blog'
+import Imagen from '../../componentes/atomos/Imagen'
+import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
+import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import { formatearFecha } from '../../utilidades/formato'
+
+async function cargarArticulo(id: number) {
+  const [novedad, todas] = await Promise.all([obtenerArticulo(id), listarArticulos()])
+  return { novedad, otras: todas.filter((item) => item.id !== id).slice(0, 3) }
+}
 
 function DetalleBlog() {
   const { id } = useParams()
-  const novedad = obtenerNovedadPorId(Number(id))
+  // GET /api/blog/articulos/{id} (ms-blog)
+  const { datos, cargando, error, recargar } = useCargar(() => cargarArticulo(Number(id)), {
+    refrescarCada: REFRESCO.normal,
+  })
 
-  if (!novedad) {
+  if (!cargando && !datos && error.includes('No existe')) {
     return (
       <div className="container text-center py-5">
         <h1 className="h3">Publicación no encontrada</h1>
@@ -16,36 +27,37 @@ function DetalleBlog() {
     )
   }
 
-  const otras = obtenerNovedades().filter((item) => item.id !== novedad.id)
-
   return (
     <div className="container">
-      <article className="mx-auto contenedor-angosto">
-        <p className="small text-muted mb-1">
-          {formatearFecha(novedad.fecha)} · {novedad.autor}
-        </p>
-        <h1 className="h2">{novedad.titulo}</h1>
-        <p className="lead">{novedad.resumen}</p>
-        <img src={novedad.imagen} alt={novedad.titulo} className="img-fluid rounded mb-4" />
-        {novedad.contenido.map((parrafo) => (
-          <p key={parrafo}>{parrafo}</p>
-        ))}
+      <EstadoCarga cargando={cargando} error={error} onReintentar={recargar} />
+      {datos && (
+        <article className="mx-auto contenedor-angosto">
+          <p className="small text-muted mb-1">
+            {formatearFecha(datos.novedad.fecha)} · {datos.novedad.autor}
+          </p>
+          <h1 className="h2">{datos.novedad.titulo}</h1>
+          <p className="lead">{datos.novedad.resumen}</p>
+          <Imagen src={datos.novedad.imagen} alt={datos.novedad.titulo} className="img-fluid rounded mb-4 imagen-articulo" />
+          {datos.novedad.contenido.map((parrafo, indice) => (
+            <p key={indice}>{parrafo}</p>
+          ))}
 
-        <BotonEnlace a="/blog" texto="Volver al blog" variante="outline-secondary" />
+          <BotonEnlace a="/blog" texto="Volver al blog" variante="outline-secondary" />
 
-        {otras.length > 0 && (
-          <aside className="mt-5">
-            <h2 className="h5">Otras publicaciones</h2>
-            <ul>
-              {otras.map((item) => (
-                <li key={item.id}>
-                  <Link to={`/blog/${item.id}`}>{item.titulo}</Link>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        )}
-      </article>
+          {datos.otras.length > 0 && (
+            <aside className="mt-5">
+              <h2 className="h5">Otras publicaciones</h2>
+              <ul>
+                {datos.otras.map((item) => (
+                  <li key={item.id}>
+                    <Link to={`/blog/${item.id}`}>{item.titulo}</Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+        </article>
+      )}
     </div>
   )
 }
