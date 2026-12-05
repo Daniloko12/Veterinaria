@@ -60,11 +60,6 @@ function Login() {
         <p className="text-center mt-3">
           ¿No tienes cuenta? <Link to="/registro">Regístrate aquí</Link>
         </p>
-        <div className="small text-muted border rounded p-2 bg-white">
-          <p className="mb-1">Administrador: admin@veterinaria.cl / admin123</p>
-          <p className="mb-1">Recepcionista: recepcion@veterinaria.cl / recep123</p>
-          <p className="mb-0">Cliente: cliente@correo.cl / 1234</p>
-        </div>
       </div>
     </div>
   )
