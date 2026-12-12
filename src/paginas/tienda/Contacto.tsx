@@ -2,13 +2,16 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { enviarMensajeContacto } from '../../api/contactoApi'
 import BotonEnlace from '../../componentes/atomos/BotonEnlace'
+import MapaUbicacion from '../../componentes/moleculas/MapaUbicacion'
 import FormularioContacto from '../../componentes/organismos/FormularioContacto'
 import { useSesion } from '../../hooks/useSesion'
 import type { Conversacion } from '../../tipos'
 import type { DatosContacto } from '../../utilidades/validaciones'
 
+const DIRECCION_CLINICA = "Av. Brasil 123, Rancagua, Región de O'Higgins"
+
 const DATOS_TIENDA = [
-  { titulo: 'Dirección', texto: "Av. Brasil 123, Rancagua, Región de O'Higgins" },
+  { titulo: 'Dirección', texto: DIRECCION_CLINICA },
   { titulo: 'Teléfono', texto: '+56 72 223 4567' },
   { titulo: 'Correo', texto: 'contacto@veterinariasanmarcos.cl' },
   { titulo: 'Horario', texto: 'Lunes a viernes de 9:00 a 19:00 · sábados de 10:00 a 14:00' },
@@ -48,6 +51,10 @@ function Contacto() {
               <strong>¿Cómo te respondemos?</strong> Si tienes cuenta, verás la respuesta en{' '}
               <em>Mis mensajes</em> y podrás seguir la conversación desde ahí.
             </div>
+          </div>
+          <div className="card card-body shadow-sm mt-3">
+            <h2 className="h6 mb-2">Cómo llegar a la clínica</h2>
+            <MapaUbicacion direccion={DIRECCION_CLINICA} />
           </div>
         </div>
 
