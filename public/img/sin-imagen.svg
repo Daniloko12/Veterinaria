@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Imagen no disponible">
+  <rect width="400" height="400" fill="#f1f5f4"/>
+  <g fill="#9bb5b0">
+    <ellipse cx="200" cy="245" rx="58" ry="50"/>
+    <ellipse cx="128" cy="175" rx="26" ry="34" transform="rotate(-18 128 175)"/>
+    <ellipse cx="174" cy="132" rx="25" ry="34" transform="rotate(-6 174 132)"/>
+    <ellipse cx="228" cy="132" rx="25" ry="34" transform="rotate(6 228 132)"/>
+    <ellipse cx="273" cy="175" rx="26" ry="34" transform="rotate(18 273 175)"/>
+  </g>
+  <text x="200" y="350" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#6b8a85">Imagen no disponible</text>
+</svg>
