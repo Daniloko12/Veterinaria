@@ -4,7 +4,7 @@ import type { ReactElement, ReactNode } from "react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import CarritoProvider from "../contexto/CarritoProvider";
 import SesionProvider from "../contexto/SesionProvider";
-import { CLAVES } from "../datos/baseDatos";
+import { CLAVES } from "../datos/almacenamiento";
 import type { ItemCarrito } from "../tipos";
 
 interface RutaExtra {

@@ -2,7 +2,7 @@
 import { test, expect } from "vitest";
 import { screen, fireEvent } from "@testing-library/react";
 
-import { CLAVES } from "../datos/baseDatos";
+import { CLAVES } from "../datos/almacenamiento";
 import Checkout from "../paginas/tienda/Checkout";
 import CompraExitosa from "../paginas/tienda/CompraExitosa";
 import CompraFallida from "../paginas/tienda/CompraFallida";
@@ -67,7 +67,7 @@ test("valida los datos de la tarjeta antes de pagar", () => {
 });
 
 // Prueba 12 (flujo de pago): con una tarjeta aprobada se paga y se genera la boleta
-test("con una tarjeta aprobada se paga y se muestra la boleta", () => {
+test("con una tarjeta aprobada se paga y se muestra la boleta", async () => {
   prepararCarrito([alimento]);
   mostrarCheckout();
 
@@ -78,8 +78,8 @@ test("con una tarjeta aprobada se paga y se muestra la boleta", () => {
   // Simulamos el clic en Pagar
   pagar();
 
-  // Comprobamos que aparece la boleta con su número, total y medio de pago
-  expect(screen.getByText("Boleta electrónica")).toBeInTheDocument();
+  // Esperamos la respuesta del backend (POST /api/ordenes) y comprobamos la boleta con su número, total y medio de pago
+  expect(await screen.findByText("Boleta electrónica")).toBeInTheDocument();
   expect(screen.getByText("N° ORD-00004")).toBeInTheDocument();
   expect(screen.getByTestId("total-boleta").textContent).toBe("$31.980");
   expect(screen.getByText("Tarjeta Visa terminada en 4242 · Titular: PEDRO SOTO")).toBeInTheDocument();
@@ -89,7 +89,7 @@ test("con una tarjeta aprobada se paga y se muestra la boleta", () => {
 });
 
 // Prueba 13 (pago simulado con error): la tarjeta de prueba rechazada no paga
-test("con la tarjeta rechazada muestra el error y mantiene el carrito", () => {
+test("con la tarjeta rechazada muestra el error y mantiene el carrito", async () => {
   prepararCarrito([alimento]);
   mostrarCheckout();
 
@@ -99,7 +99,7 @@ test("con la tarjeta rechazada muestra el error y mantiene el carrito", () => {
   pagar();
 
   // Comprobamos el mensaje de pago rechazado
-  expect(screen.getByRole("heading", { name: /No se pudo realizar el pago/ })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: /No se pudo realizar el pago/ })).toBeInTheDocument();
   expect(screen.getByText("Motivo: La tarjeta fue rechazada por el banco emisor")).toBeInTheDocument();
 
   // Los productos siguen en el carrito para intentarlo de nuevo

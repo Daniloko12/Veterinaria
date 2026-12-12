@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 import ListaProductos from "../componentes/organismos/ListaProductos";
-import { categoriasIniciales, productosIniciales } from "../datos/datosIniciales";
+import { categoriasIniciales, productosIniciales } from "./datosPrueba";
 
 // Prueba 4 (renderizado de listas): se muestra un elemento por cada producto
 test("renderiza una tarjeta por cada producto del arreglo", () => {
