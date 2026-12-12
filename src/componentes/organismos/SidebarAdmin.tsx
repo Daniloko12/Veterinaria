@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { useNoLeidos } from '../../hooks/useNoLeidos'
 import { useSesion } from '../../hooks/useSesion'
 import type { Rol } from '../../tipos'
 import Boton from '../atomos/Boton'
@@ -15,6 +16,7 @@ const PERSONAL: Rol[] = ['administrador', 'recepcionista']
 const seccionesPanel = [
   { a: '/admin', texto: 'Dashboard', roles: PERSONAL },
   { a: '/admin/ordenes', texto: 'Órdenes', roles: PERSONAL },
+  { a: '/admin/mensajes', texto: 'Mensajes', roles: PERSONAL },
   { a: '/admin/productos', texto: 'Productos', roles: ADMIN },
   { a: '/admin/productos/criticos', texto: 'Stock crítico', roles: PERSONAL },
   { a: '/admin/categorias', texto: 'Categorías', roles: ADMIN },
@@ -26,6 +28,7 @@ const seccionesPanel = [
 
 function SidebarAdmin({ onCerrarSesion }: SidebarAdminProps) {
   const { tieneRol } = useSesion()
+  const { pendientes } = useNoLeidos()
   const secciones = seccionesPanel.filter((seccion) => tieneRol(...seccion.roles))
 
   return (
@@ -33,8 +36,17 @@ function SidebarAdmin({ onCerrarSesion }: SidebarAdminProps) {
       <ul className="nav nav-pills flex-column gap-1">
         {secciones.map((seccion) => (
           <li className="nav-item" key={seccion.a}>
-            <NavLink to={seccion.a} end={seccion.a === '/admin' || seccion.a === '/admin/productos'} className="nav-link">
+            <NavLink
+              to={seccion.a}
+              end={seccion.a === '/admin' || seccion.a === '/admin/productos'}
+              className="nav-link d-flex justify-content-between align-items-center"
+            >
               {seccion.texto}
+              {seccion.a === '/admin/mensajes' && pendientes > 0 && (
+                <span className="badge rounded-pill text-bg-warning" aria-label={`${pendientes} sin responder`}>
+                  {pendientes}
+                </span>
+              )}
             </NavLink>
           </li>
         ))}

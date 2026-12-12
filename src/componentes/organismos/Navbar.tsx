@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCarrito } from '../../hooks/useCarrito'
+import { useNoLeidos } from '../../hooks/useNoLeidos'
 import { useSesion } from '../../hooks/useSesion'
 import { formatearPrecio } from '../../utilidades/formato'
 import Boton from '../atomos/Boton'
@@ -21,6 +22,7 @@ function Navbar() {
   const [menuAbierto, setMenuAbierto] = useState(false)
   const { sesion, esPersonal, tieneRol, cerrarSesion } = useSesion()
   const { total, cantidadTotal } = useCarrito()
+  const { noLeidos, pendientes } = useNoLeidos()
   const navigate = useNavigate()
 
   function cerrarMenu() {
@@ -56,6 +58,8 @@ function Navbar() {
             onClick={() => setMenuAbierto(!menuAbierto)}
           >
             <span className="navbar-toggler-icon" />
+            {/* En el celular el menú está cerrado: un punto rojo avisa que hay mensajes nuevos */}
+            {(tieneRol('cliente') ? noLeidos : pendientes) > 0 && <span className="punto-aviso" aria-hidden="true" />}
           </button>
 
           <div id="menu-principal" className={`collapse navbar-collapse ${menuAbierto ? 'show' : ''}`.trim()}>
@@ -69,9 +73,30 @@ function Navbar() {
                   <div className="d-flex flex-wrap gap-2 align-items-center">
                     <span className="small text-nowrap">Hola, {sesion.nombre}</span>
                     {/* Cada rol ve solo los accesos que le corresponden */}
-                    {esPersonal && <BotonEnlace a="/admin" texto="Panel" variante="dark" tamano="sm" />}
+                    {esPersonal && (
+                      <Link
+                        to="/admin"
+                        className="btn btn-dark btn-sm text-nowrap"
+                        onClick={cerrarMenu}
+                        aria-label={pendientes > 0 ? `Panel: ${pendientes} mensajes sin responder` : 'Panel'}
+                      >
+                        Panel
+                        {pendientes > 0 && <span className="badge text-bg-warning ms-1">{pendientes}</span>}
+                      </Link>
+                    )}
                     {tieneRol('cliente') && (
-                      <BotonEnlace a="/mis-compras" texto="Mis compras" variante="outline-dark" tamano="sm" />
+                      <>
+                        <BotonEnlace a="/mis-compras" texto="Mis compras" variante="outline-dark" tamano="sm" />
+                        <Link
+                          to="/mis-mensajes"
+                          className="btn btn-outline-dark btn-sm text-nowrap"
+                          onClick={cerrarMenu}
+                          aria-label={noLeidos > 0 ? `Mis mensajes: ${noLeidos} sin leer` : 'Mis mensajes'}
+                        >
+                          Mis mensajes
+                          {noLeidos > 0 && <span className="badge rounded-pill text-bg-danger ms-1">{noLeidos}</span>}
+                        </Link>
+                      </>
                     )}
                     <Boton texto="Cerrar sesión" variante="outline-danger" tamano="sm" onClick={salir} />
                   </div>
