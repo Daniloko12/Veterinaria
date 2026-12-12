@@ -4,6 +4,8 @@ import type { ReactElement, ReactNode } from "react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import CarritoProvider from "../contexto/CarritoProvider";
 import SesionProvider from "../contexto/SesionProvider";
+import { guardarTokens } from "../api/tokens";
+import { iniciarSesion } from "../api/usuariosApi";
 import { CLAVES } from "../datos/almacenamiento";
 import type { ItemCarrito } from "../tipos";
 
@@ -48,3 +50,14 @@ export function prepararCarrito(items: ItemCarrito[]) {
 export function escribir(etiqueta: string, valor: string) {
   fireEvent.change(screen.getByLabelText(etiqueta), { target: { value: valor } });
 }
+
+// Inicia sesión contra el backend simulado y guarda los tokens, igual que la pantalla de login
+export async function iniciarSesionComo(correo: string, clave: string) {
+  return guardarTokens(await iniciarSesion(correo, clave));
+}
+
+export const CUENTAS = {
+  admin: ["admin@veterinaria.cl", "admin123"],
+  cliente: ["cliente@correo.cl", "1234"],
+  recepcionista: ["recepcion@veterinaria.cl", "recep123"],
+} as const;

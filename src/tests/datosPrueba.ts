@@ -1,5 +1,5 @@
 // Datos de ejemplo para la API simulada de las pruebas (iguales a los que carga el backend al iniciar)
-import type { Categoria, Orden, Producto, Usuario } from '../tipos'
+import type { Categoria, EstadoConversacion, MensajeContacto, Orden, Producto, Usuario } from '../tipos'
 
 export const categoriasIniciales: Categoria[] = [
   {
@@ -186,6 +186,20 @@ export const usuariosIniciales: Usuario[] = [
     direccion: 'Calle Los Aromos 456',
     activo: true,
   },
+  {
+    id: 3,
+    run: '987654325',
+    nombre: 'Recepción',
+    apellidos: 'San Marcos',
+    correo: 'recepcion@veterinaria.cl',
+    clave: 'recep123',
+    fechaNacimiento: '',
+    rol: 'recepcionista',
+    region: "O'Higgins",
+    comuna: 'Rancagua',
+    direccion: 'Av. Brasil 123',
+    activo: true,
+  },
 ]
 
 export const ordenesIniciales: Orden[] = [
@@ -253,5 +267,75 @@ export const ordenesIniciales: Orden[] = [
     motivoRechazo: 'La tarjeta fue rechazada por el banco emisor',
     usuarioId: 2,
     pago: { marca: 'Visa', ultimos4: '0002', titular: 'CLIENTE DEMO', codigoAutorizacion: '' },
+  },
+]
+
+/** Conversación tal como la guarda ms-contacto (con los contadores de no leídos de cada lado) */
+export interface ConversacionSimulada {
+  id: number
+  numero: string
+  asunto: string
+  clienteNombre: string
+  clienteCorreo: string
+  usuarioId: number | null
+  estado: EstadoConversacion
+  noLeidosCliente: number
+  noLeidosPersonal: number
+  creadaEn: string
+  actualizadaEn: string
+  mensajes: MensajeContacto[]
+}
+
+export const conversacionesIniciales: ConversacionSimulada[] = [
+  {
+    id: 1,
+    numero: 'CON-00001',
+    asunto: '¿Tienen stock del alimento para perros?',
+    clienteNombre: 'Cliente Demo',
+    clienteCorreo: 'cliente@correo.cl',
+    usuarioId: 2,
+    estado: 'respondida',
+    noLeidosCliente: 1,
+    noLeidosPersonal: 0,
+    creadaEn: '2026-12-01T13:00:00.000Z',
+    actualizadaEn: '2026-12-01T14:00:00.000Z',
+    mensajes: [
+      {
+        id: 1,
+        autor: 'cliente',
+        autorNombre: 'Cliente Demo',
+        contenido: 'Hola, ¿les queda la bolsa de 15 kg?',
+        enviadoEn: '2026-12-01T13:00:00.000Z',
+      },
+      {
+        id: 2,
+        autor: 'personal',
+        autorNombre: 'Administrador',
+        contenido: 'Hola, sí: nos quedan 20 bolsas.',
+        enviadoEn: '2026-12-01T14:00:00.000Z',
+      },
+    ],
+  },
+  {
+    id: 2,
+    numero: 'CON-00002',
+    asunto: 'Horario de atención',
+    clienteNombre: 'Ana Rojas',
+    clienteCorreo: 'ana.rojas@gmail.com',
+    usuarioId: null,
+    estado: 'pendiente',
+    noLeidosCliente: 0,
+    noLeidosPersonal: 1,
+    creadaEn: '2026-12-02T15:00:00.000Z',
+    actualizadaEn: '2026-12-02T15:00:00.000Z',
+    mensajes: [
+      {
+        id: 1,
+        autor: 'cliente',
+        autorNombre: 'Ana Rojas',
+        contenido: '¿Atienden los sábados?',
+        enviadoEn: '2026-12-02T15:00:00.000Z',
+      },
+    ],
   },
 ]

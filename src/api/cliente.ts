@@ -86,13 +86,20 @@ async function leerJson(respuesta: Response): Promise<unknown> {
   }
 }
 
-/** Devuelve el token de acceso; si está por vencer, primero lo renueva */
+/**
+ * Devuelve el token de acceso; si está por vencer, primero lo renueva.
+ * Si la renovación falla (token de renovación vencido o anulado), la sesión se cierra.
+ */
 async function tokenVigente(): Promise<string | null> {
   const sesion = leerSesionGuardada()
   if (!sesion) return null
   if (sesion.expiraEn - Date.now() > MARGEN_RENOVACION) return sesion.tokenAcceso
-  const renovado = await renovarTokens()
-  return renovado ? leerSesionGuardada()?.tokenAcceso ?? null : null
+  const token = (await renovarTokens()) ? leerSesionGuardada()?.tokenAcceso : null
+  if (!token) {
+    borrarSesionGuardada()
+    throw new ErrorApi(401, 'Tu sesión expiró. Inicia sesión nuevamente.')
+  }
+  return token
 }
 
 // Si varias peticiones piden renovar al mismo tiempo, se hace una sola renovación
