@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { test, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 
 import FormularioContacto from "../componentes/organismos/FormularioContacto";
 
@@ -18,4 +18,25 @@ test("muestra un mensaje cuando el nombre está vacío", () => {
   // Comprobamos el mensaje de validación y que no se envió
   expect(screen.getByText("El nombre es obligatorio")).toBeInTheDocument();
   expect(alEnviar).not.toHaveBeenCalled();
+});
+
+// Prueba 8: con todos los datos válidos se envían nombre, correo, asunto y mensaje
+test("envía los datos cuando el formulario está completo", async () => {
+  const alEnviar = vi.fn();
+  render(<FormularioContacto onEnviar={alEnviar} />);
+
+  fireEvent.change(screen.getByLabelText("Nombre"), { target: { value: "Ana Rojas" } });
+  fireEvent.change(screen.getByLabelText("Correo"), { target: { value: "ana@correo.cl" } });
+  fireEvent.change(screen.getByLabelText("Asunto"), { target: { value: "Despacho" } });
+  fireEvent.change(screen.getByLabelText("Mensaje"), { target: { value: "¿Hacen despacho a Machalí?" } });
+  fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
+
+  await waitFor(() =>
+    expect(alEnviar).toHaveBeenCalledWith({
+      nombre: "Ana Rojas",
+      correo: "ana@correo.cl",
+      asunto: "Despacho",
+      mensaje: "¿Hacen despacho a Machalí?",
+    }),
+  );
 });

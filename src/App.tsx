@@ -13,6 +13,7 @@ import EditarArticulo from './paginas/admin/EditarArticulo'
 import EditarCategoria from './paginas/admin/EditarCategoria'
 import EditarProducto from './paginas/admin/EditarProducto'
 import EditarUsuario from './paginas/admin/EditarUsuario'
+import Mensajes from './paginas/admin/Mensajes'
 import NuevaCategoria from './paginas/admin/NuevaCategoria'
 import NuevoArticulo from './paginas/admin/NuevoArticulo'
 import NuevoProducto from './paginas/admin/NuevoProducto'
@@ -38,6 +39,7 @@ import DetalleProducto from './paginas/tienda/DetalleProducto'
 import Inicio from './paginas/tienda/Inicio'
 import Login from './paginas/tienda/Login'
 import MisCompras from './paginas/tienda/MisCompras'
+import MisMensajes from './paginas/tienda/MisMensajes'
 import Nosotros from './paginas/tienda/Nosotros'
 import Ofertas from './paginas/tienda/Ofertas'
 import Productos from './paginas/tienda/Productos'
@@ -77,10 +79,12 @@ function App() {
           <Route path="/registro" element={<Registro />} />
           <Route path="/login" element={<Login />} />
 
-          {/* Cualquier usuario con sesión: sus propias compras */}
+          {/* Cualquier usuario con sesión: sus propias compras y sus mensajes con la tienda */}
           <Route element={<RutaProtegida roles={['cliente', 'recepcionista', 'administrador']} />}>
             <Route path="/mis-compras" element={<MisCompras />} />
             <Route path="/mis-compras/:id" element={<DetalleCompra />} />
+            <Route path="/mis-mensajes" element={<MisMensajes />} />
+            <Route path="/mis-mensajes/:id" element={<MisMensajes />} />
           </Route>
           <Route path="*" element={<NoEncontrada />} />
         </Route>
@@ -92,6 +96,8 @@ function App() {
             <Route path="ordenes" element={<Ordenes />} />
             <Route path="ordenes/:id" element={<DetalleOrden />} />
             <Route path="productos/criticos" element={<ProductosCriticos />} />
+            <Route path="mensajes" element={<Mensajes />} />
+            <Route path="mensajes/:id" element={<Mensajes />} />
             <Route path="perfil" element={<Perfil />} />
 
             {/* Solo administrador: catálogo, categorías, blog, usuarios y reportes */}

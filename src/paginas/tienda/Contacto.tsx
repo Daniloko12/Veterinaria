@@ -1,23 +1,121 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { enviarMensajeContacto } from '../../api/contactoApi'
+import BotonEnlace from '../../componentes/atomos/BotonEnlace'
 import FormularioContacto from '../../componentes/organismos/FormularioContacto'
+import { useSesion } from '../../hooks/useSesion'
+import type { Conversacion } from '../../tipos'
+import type { DatosContacto } from '../../utilidades/validaciones'
 
+const DATOS_TIENDA = [
+  { titulo: 'Dirección', texto: "Av. Brasil 123, Rancagua, Región de O'Higgins" },
+  { titulo: 'Teléfono', texto: '+56 72 223 4567' },
+  { titulo: 'Correo', texto: 'contacto@veterinariasanmarcos.cl' },
+  { titulo: 'Horario', texto: 'Lunes a viernes de 9:00 a 19:00 · sábados de 10:00 a 14:00' },
+]
+
+/**
+ * Contacto: el mensaje se guarda en ms-contacto (POST /api/contacto/conversaciones).
+ * Con sesión iniciada queda en "Mis mensajes", donde el cliente ve la respuesta y puede seguir conversando.
+ */
 function Contacto() {
+  const { sesion, esPersonal } = useSesion()
+  const [enviada, setEnviada] = useState<Conversacion | null>(null)
+
+  async function enviar(datos: DatosContacto) {
+    setEnviada(await enviarMensajeContacto(datos))
+  }
+
   return (
     <div className="container">
       <div className="row g-4">
         <div className="col-lg-4">
           <h1 className="h2">Contacto</h1>
-          <p>¿Tienes dudas sobre un producto o quieres agendar una atención? Escríbenos.</p>
-          <ul className="list-unstyled">
-            <li>
-              <strong>Ubicación:</strong> Rancagua, Región de O'Higgins
-            </li>
-            <li>
-              <strong>Atención:</strong> lunes a sábado
-            </li>
-          </ul>
+          <p className="text-muted">
+            ¿Tienes dudas sobre un producto, un pedido o quieres agendar una atención? Escríbenos y nuestro equipo te
+            responderá.
+          </p>
+          <div className="card card-body shadow-sm">
+            <dl className="mb-0 datos-tienda">
+              {DATOS_TIENDA.map((dato) => (
+                <div key={dato.titulo} className="mb-3">
+                  <dt className="small text-uppercase text-muted">{dato.titulo}</dt>
+                  <dd className="mb-0">{dato.texto}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="alert alert-success small mb-0">
+              <strong>¿Cómo te respondemos?</strong> Si tienes cuenta, verás la respuesta en{' '}
+              <em>Mis mensajes</em> y podrás seguir la conversación desde ahí.
+            </div>
+          </div>
         </div>
+
         <div className="col-lg-8">
-          <FormularioContacto />
+          <div className="card card-body shadow-sm p-4">
+            {enviada ? (
+              <div className="text-center py-4" role="status">
+                <div className="icono-exito mx-auto mb-3" aria-hidden="true">
+                  ✓
+                </div>
+                <h2 className="h4">¡Mensaje enviado!</h2>
+                <p className="mb-1">
+                  Tu número de caso es <strong>{enviada.numero}</strong>.
+                </p>
+                {sesion ? (
+                  <>
+                    <p className="text-muted">Te avisaremos en el menú cuando el equipo te responda.</p>
+                    <div className="d-flex justify-content-center flex-wrap gap-2">
+                      <BotonEnlace a={`/mis-mensajes/${enviada.id}`} texto="Ver la conversación" />
+                      <button type="button" className="btn btn-outline-secondary" onClick={() => setEnviada(null)}>
+                        Enviar otro mensaje
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-muted">
+                      Te responderemos pronto. Si creas una cuenta con el correo <strong>{enviada.clienteCorreo}</strong>,
+                      verás la respuesta y podrás seguir conversando en <em>Mis mensajes</em>.
+                    </p>
+                    <div className="d-flex justify-content-center flex-wrap gap-2">
+                      <BotonEnlace a="/registro" texto="Crear cuenta" />
+                      <BotonEnlace a="/login" texto="Ya tengo cuenta" variante="outline-primary" />
+                      <button type="button" className="btn btn-outline-secondary" onClick={() => setEnviada(null)}>
+                        Enviar otro mensaje
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            ) : (
+              <>
+                <h2 className="h5 mb-3">Escríbenos</h2>
+                {sesion ? (
+                  <p className="small text-muted">
+                    Escribes como <strong>{`${sesion.nombre} ${sesion.apellidos}`.trim()}</strong> ({sesion.correo}).{' '}
+                    {!esPersonal && (
+                      <>
+                        Revisa tus consultas anteriores en <Link to="/mis-mensajes">Mis mensajes</Link>.
+                      </>
+                    )}
+                  </p>
+                ) : (
+                  <p className="small text-muted">
+                    ¿Tienes cuenta? <Link to="/login">Inicia sesión</Link> para seguir la conversación en línea.
+                  </p>
+                )}
+                <FormularioContacto
+                  key={sesion?.id ?? 'invitado'}
+                  onEnviar={enviar}
+                  datosIniciales={
+                    sesion ? { nombre: `${sesion.nombre} ${sesion.apellidos}`.trim().slice(0, 100), correo: sesion.correo } : {}
+                  }
+                  identidadFija={sesion !== null}
+                />
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>

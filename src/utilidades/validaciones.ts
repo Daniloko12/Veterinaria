@@ -109,14 +109,16 @@ export function validarLogin(datos: DatosLogin): Errores<DatosLogin> {
 export interface DatosContacto {
   nombre: string
   correo: string
-  comentario: string
+  asunto: string
+  mensaje: string
 }
 
 export function validarContacto(datos: DatosContacto): Errores<DatosContacto> {
   return limpiar<DatosContacto>({
     nombre: errorTextoObligatorio(datos.nombre, 'El nombre', 100),
     correo: errorCorreo(datos.correo),
-    comentario: errorTextoObligatorio(datos.comentario, 'El comentario', 500),
+    asunto: errorTextoObligatorio(datos.asunto, 'El asunto', 120),
+    mensaje: errorTextoObligatorio(datos.mensaje, 'El mensaje', 2000),
   })
 }
 
