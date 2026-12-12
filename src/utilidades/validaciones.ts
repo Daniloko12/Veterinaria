@@ -200,9 +200,17 @@ function errorEntero(valor: string, campo: string, minimo: number, maximo?: numb
   return undefined
 }
 
+/** Código del producto: obligatorio, entre 3 y 20 caracteres (ej: ALI-001) */
+function errorCodigo(codigo: string): string | undefined {
+  const error = errorTextoObligatorio(codigo, 'El código', 20)
+  if (error) return error
+  if (codigo.trim().length < 3) return 'El código debe tener al menos 3 caracteres'
+  return undefined
+}
+
 export function validarProducto(datos: DatosProductoFormulario): Errores<DatosProductoFormulario> {
   return limpiar<DatosProductoFormulario>({
-    codigo: errorTextoObligatorio(datos.codigo, 'El código', 20),
+    codigo: errorCodigo(datos.codigo),
     nombre: errorTextoObligatorio(datos.nombre, 'El nombre', 100),
     descripcion: datos.descripcion.length > 300 ? 'La descripción no puede superar 300 caracteres' : undefined,
     precio: errorEntero(datos.precio, 'El precio', 1),

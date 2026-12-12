@@ -101,6 +101,12 @@ describe("validarProducto (mantenedor del administrador)", () => {
     expect(validarProducto(productoValido)).toEqual({});
   });
 
+  it("el código es obligatorio y tiene al menos 3 caracteres", () => {
+    expect(validarProducto({ ...productoValido, codigo: "" }).codigo).toBe("El código es obligatorio");
+    expect(validarProducto({ ...productoValido, codigo: "AB" }).codigo).toBe("El código debe tener al menos 3 caracteres");
+    expect(validarProducto({ ...productoValido, codigo: "ABC" }).codigo).toBeUndefined();
+  });
+
   it("el stock debe ser entero y el descuento no puede pasar de 90 %", () => {
     const errores = validarProducto({ ...productoValido, stock: "2.5", descuento: "95", categoriaId: "" });
     expect(errores.stock).toBe("El stock debe ser un número entero");
