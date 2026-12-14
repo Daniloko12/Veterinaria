@@ -27,7 +27,8 @@ test("envía los datos cuando el formulario está completo", async () => {
 
   fireEvent.change(screen.getByLabelText("Nombre"), { target: { value: "Ana Rojas" } });
   fireEvent.change(screen.getByLabelText("Correo"), { target: { value: "ana@correo.cl" } });
-  fireEvent.change(screen.getByLabelText("Asunto"), { target: { value: "Despacho" } });
+  // El asunto se elige de la lista de motivos frecuentes
+  fireEvent.change(screen.getByLabelText("Asunto"), { target: { value: "Estado de mi pedido o despacho" } });
   fireEvent.change(screen.getByLabelText("Mensaje"), { target: { value: "¿Hacen despacho a Machalí?" } });
   fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
 
@@ -35,7 +36,7 @@ test("envía los datos cuando el formulario está completo", async () => {
     expect(alEnviar).toHaveBeenCalledWith({
       nombre: "Ana Rojas",
       correo: "ana@correo.cl",
-      asunto: "Despacho",
+      asunto: "Estado de mi pedido o despacho",
       mensaje: "¿Hacen despacho a Machalí?",
     }),
   );

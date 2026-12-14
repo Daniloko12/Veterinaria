@@ -5,6 +5,8 @@ import { tieneErrores, validarContacto, type DatosContacto } from '../../utilida
 import Boton from '../atomos/Boton'
 import Aviso from '../moleculas/Aviso'
 import CampoFormulario from '../moleculas/CampoFormulario'
+import CampoSelect from '../moleculas/CampoSelect'
+import { MOTIVOS_CONTACTO, OTRO_MOTIVO } from '../../datos/motivosContacto'
 
 interface FormularioContactoProps {
   /**
@@ -20,9 +22,14 @@ interface FormularioContactoProps {
 
 const LARGO_MENSAJE = 2000
 
+const OPCIONES_MOTIVO = [...MOTIVOS_CONTACTO, OTRO_MOTIVO].map((motivo) => ({ valor: motivo, texto: motivo }))
+
 function FormularioContacto({ onEnviar, datosIniciales = {}, identidadFija = false }: FormularioContactoProps) {
   const vacios: DatosContacto = { nombre: '', correo: '', asunto: '', mensaje: '', ...datosIniciales }
   const [datos, setDatos] = useState<DatosContacto>(vacios)
+  // Motivo elegido en la lista; con "Otra consulta" el asunto se escribe en datos.asunto
+  const [motivo, setMotivo] = useState('')
+  const esOtroMotivo = motivo === OTRO_MOTIVO
   const [errores, setErrores] = useState<Errores<DatosContacto>>({})
   const [errorGeneral, setErrorGeneral] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -32,9 +39,18 @@ function FormularioContacto({ onEnviar, datosIniciales = {}, identidadFija = fal
     setErrores((actuales) => ({ ...actuales, [campo]: undefined }))
   }
 
+  function elegirMotivo(valor: string) {
+    setMotivo(valor)
+    setErrores((actuales) => ({ ...actuales, asunto: undefined }))
+  }
+
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
-    const nuevosErrores = validarContacto(datos)
+    const asunto = esOtroMotivo ? datos.asunto : motivo
+    const nuevosErrores = validarContacto({ ...datos, asunto })
+    if (!motivo) {
+      nuevosErrores.asunto = 'Elige el motivo de tu consulta'
+    }
     setErrores(nuevosErrores)
     setErrorGeneral('')
     if (tieneErrores(nuevosErrores) || enviando) {
@@ -46,10 +62,11 @@ function FormularioContacto({ onEnviar, datosIniciales = {}, identidadFija = fal
       await onEnviar?.({
         nombre: datos.nombre.trim(),
         correo: datos.correo.trim(),
-        asunto: datos.asunto.trim(),
+        asunto: asunto.trim(),
         mensaje: datos.mensaje.trim(),
       })
       setDatos({ ...vacios, nombre: datos.nombre, correo: datos.correo })
+      setMotivo('')
     } catch (error) {
       // Errores por campo que devuelve el backend (400) o un mensaje general (por ejemplo, 503)
       const resultado = erroresDeFormulario<DatosContacto>(error, ['nombre', 'correo', 'asunto', 'mensaje'])
@@ -95,16 +112,28 @@ function FormularioContacto({ onEnviar, datosIniciales = {}, identidadFija = fal
           />
         </div>
       </div>
-      <CampoFormulario
+      <CampoSelect
         id="contacto-asunto"
         etiqueta="Asunto"
-        valor={datos.asunto}
-        alCambiar={(valor) => actualizar('asunto', valor)}
-        error={errores.asunto}
-        maxLength={120}
-        placeholder="Ejemplo: Consulta por un pedido"
+        valor={motivo}
+        alCambiar={elegirMotivo}
+        opciones={OPCIONES_MOTIVO}
+        textoVacio="Elige el motivo de tu consulta"
+        error={esOtroMotivo ? undefined : errores.asunto}
         requerido
       />
+      {esOtroMotivo && (
+        <CampoFormulario
+          id="contacto-asunto-otro"
+          etiqueta="Escribe el asunto"
+          valor={datos.asunto}
+          alCambiar={(valor) => actualizar('asunto', valor)}
+          error={errores.asunto}
+          maxLength={120}
+          placeholder="Ejemplo: Consulta por la ficha de mi mascota"
+          requerido
+        />
+      )}
       <CampoFormulario
         id="contacto-mensaje"
         etiqueta="Mensaje"
