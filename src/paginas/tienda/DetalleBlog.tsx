@@ -3,6 +3,7 @@ import { listarArticulos, obtenerArticulo } from '../../api/blogApi'
 import BotonEnlace from '../../componentes/atomos/BotonEnlace'
 import Imagen from '../../componentes/atomos/Imagen'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
+import RutaNavegacion from '../../componentes/moleculas/RutaNavegacion'
 import { REFRESCO, useCargar } from '../../hooks/useCargar'
 import { formatearFecha } from '../../utilidades/formato'
 
@@ -32,6 +33,7 @@ function DetalleBlog() {
       <EstadoCarga cargando={cargando} error={error} onReintentar={recargar} />
       {datos && (
         <article className="mx-auto contenedor-angosto">
+          <RutaNavegacion pasos={[{ texto: 'Blog', a: '/blog' }, { texto: datos.novedad.titulo }]} />
           <p className="small text-muted mb-1">
             {formatearFecha(datos.novedad.fecha)} · {datos.novedad.autor}
           </p>

@@ -8,6 +8,7 @@ import Insignia from '../../componentes/atomos/Insignia'
 import Precio from '../../componentes/atomos/Precio'
 import Aviso from '../../componentes/moleculas/Aviso'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
+import RutaNavegacion from '../../componentes/moleculas/RutaNavegacion'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
 import { useAgregarAlCarrito } from '../../hooks/useAgregarAlCarrito'
 import { REFRESCO, useCargar } from '../../hooks/useCargar'
@@ -60,19 +61,15 @@ function VistaDetalle({ id }: VistaDetalleProps) {
 
   return (
     <div className="container">
-      <nav aria-label="Ruta de navegación">
-        <ol className="breadcrumb">
-          <li className="breadcrumb-item">
-            <Link to="/">Inicio</Link>
-          </li>
-          <li className="breadcrumb-item">
-            <Link to="/productos">Productos</Link>
-          </li>
-          <li className="breadcrumb-item active" aria-current="page">
-            {producto.nombre}
-          </li>
-        </ol>
-      </nav>
+      <RutaNavegacion
+        pasos={[
+          { texto: 'Productos', a: '/productos' },
+          ...(producto.categoriaNombre
+            ? [{ texto: producto.categoriaNombre, a: `/categorias/${producto.categoriaId}` }]
+            : []),
+          { texto: producto.nombre },
+        ]}
+      />
 
       <div className="row g-4 mb-5">
         <div className="col-md-6">

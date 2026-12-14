@@ -63,4 +63,14 @@ src/
 - Contacto con respuestas: Mis mensajes (cliente) y bandeja de Mensajes (personal), con avisos de mensajes nuevos
 - Panel por rol: dashboard, productos y fotos, categorías, usuarios, órdenes, stock crítico, mensajes, blog y reportes
 - Nosotros con video embebido y Contacto con el mapa de la clínica
+- Contacto con lista de motivos frecuentes para el asunto e ilustración animada (SVG y CSS propios)
+- Ruta de navegación (Productos › Categoría › Producto) en el detalle de productos y del blog
 - Diseño responsivo para celular, tableta y computador
+
+## Créditos de imágenes
+
+Fotos del carrusel de inicio, de uso libre:
+
+- `atencion-gatos.jpg`: Gustavo Fring, [Pexels](https://www.pexels.com/photo/a-person-examining-cat-s-eye-6816861/)
+- `perros-jugando.jpg`: [Unsplash](https://unsplash.com/) (licencia Unsplash)
+- `juguetes-gatos.jpg`: Noor Khalafy, [Pexels](https://www.pexels.com/photo/a-cat-resting-on-the-ground-surrounded-by-toys-9174783/)
