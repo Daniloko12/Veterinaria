@@ -325,6 +325,8 @@ export function simularApi() {
         return responder(204)
       }
       if (partes[4] === 'estado' && metodo === 'PATCH') {
+        // Igual que ms-contacto: solo el personal cierra o reabre
+        if (!esPersonal) return error(403, 'Tu rol no tiene permiso para usar este recurso')
         conversacion.estado = cuerpo.estado === 'cerrada' ? 'cerrada' : ultimoAutor(conversacion) === 'personal' ? 'respondida' : 'pendiente'
         return responder(200, vista(conversacion, comoPersonal, true))
       }

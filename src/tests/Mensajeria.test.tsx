@@ -29,6 +29,8 @@ describe("Contacto y Mis mensajes (cliente)", () => {
 
     const hilo = await screen.findByRole("region", { name: /¿Tienen stock del alimento para perros\?/ });
     expect(within(hilo).getByText("Hola, sí: nos quedan 20 bolsas.")).toBeInTheDocument();
+    // Dar el caso por resuelto es tarea del personal: el cliente no ve ese botón
+    expect(within(hilo).queryByRole("button", { name: "Marcar como resuelta" })).not.toBeInTheDocument();
 
     fireEvent.change(within(hilo).getByLabelText("Escribe tu respuesta"), { target: { value: "¡Gracias! Paso mañana." } });
     fireEvent.click(within(hilo).getByRole("button", { name: "Enviar" }));
