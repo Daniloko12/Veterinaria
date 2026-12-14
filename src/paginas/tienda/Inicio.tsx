@@ -22,9 +22,26 @@ const diapositivas: Diapositiva[] = [
     descripcion: 'Control de vacunas y seguimiento preventivo.',
   },
   {
+    imagen: '/img/atencion-gatos.jpg',
+    titulo: 'Atención para gatos',
+    descripcion: 'Consultas tranquilas y sin apuros, pensadas para ellos.',
+  },
+  {
     imagen: '/img/correa-perro.jpg',
     titulo: 'Ofertas en accesorios',
     descripcion: 'Descubre los productos con descuento de esta semana.',
+  },
+  {
+    imagen: '/img/perros-jugando.jpg',
+    titulo: 'Perros sanos y activos',
+    descripcion: 'Alimentos y controles para cada etapa de su vida.',
+    posicion: 'center 40%',
+  },
+  {
+    imagen: '/img/juguetes-gatos.jpg',
+    titulo: 'Juguetes para jugar en casa',
+    descripcion: 'Pelotas, ratones y plumas para gatos curiosos.',
+    posicion: 'center 25%',
   },
 ]
 

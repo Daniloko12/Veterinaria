@@ -4,6 +4,8 @@ export interface Diapositiva {
   imagen: string
   titulo: string
   descripcion: string
+  /** Parte de la foto que se mantiene visible al recortarla (por ejemplo, 'center 20%') */
+  posicion?: string
 }
 
 interface CarruselProps {
@@ -62,7 +64,13 @@ function Carrusel({ diapositivas, intervalo = 5000 }: CarruselProps) {
             className={`carousel-item ${i === indice ? 'active' : ''}`.trim()}
             aria-hidden={i !== indice}
           >
-            <img src={diapositiva.imagen} className="d-block w-100" alt={diapositiva.titulo} />
+            <img
+              src={diapositiva.imagen}
+              className="d-block w-100"
+              alt={diapositiva.titulo}
+              style={diapositiva.posicion ? { objectPosition: diapositiva.posicion } : undefined}
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
             <div className="carousel-caption">
               <h2 className="h3">{diapositiva.titulo}</h2>
               <p className="mb-0">{diapositiva.descripcion}</p>
