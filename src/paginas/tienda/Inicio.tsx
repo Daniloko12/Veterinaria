@@ -5,6 +5,7 @@ import Aviso from '../../componentes/moleculas/Aviso'
 import CardCategoria from '../../componentes/moleculas/CardCategoria'
 import CardNovedad from '../../componentes/moleculas/CardNovedad'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
+import FranjaBeneficios from '../../componentes/moleculas/FranjaBeneficios'
 import Carrusel, { type Diapositiva } from '../../componentes/organismos/Carrusel'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
 import { useAgregarAlCarrito } from '../../hooks/useAgregarAlCarrito'
@@ -66,6 +67,7 @@ function Inicio() {
   return (
     <div className="container">
       <Carrusel diapositivas={diapositivas} />
+      <FranjaBeneficios />
 
       <section className="text-center my-5">
         <h1 className="display-6 fw-semibold">Veterinaria San Marcos</h1>

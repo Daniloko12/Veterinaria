@@ -1,35 +1,88 @@
 import { Link } from 'react-router-dom'
+import { CLINICA } from '../../datos/clinica'
+import Icono from '../atomos/Icono'
 
+const TIENDA = [
+  { texto: 'Productos', a: '/productos' },
+  { texto: 'Ofertas', a: '/ofertas' },
+  { texto: 'Categorías', a: '/categorias' },
+  { texto: 'Blog', a: '/blog' },
+]
+
+const AYUDA = [
+  { texto: 'Mis compras', a: '/mis-compras' },
+  { texto: 'Mis mensajes', a: '/mis-mensajes' },
+  { texto: 'Contacto', a: '/contacto' },
+  { texto: 'Nosotros', a: '/nosotros' },
+]
+
+// Organismo: pie de página de la tienda con enlaces, datos de la clínica y medios de pago
 function Footer() {
   return (
-    <footer className="bg-dark text-white mt-auto pt-4 pb-3">
-      <div className="container">
+    <footer className="footer-tienda mt-auto">
+      <div className="container py-5">
         <div className="row g-4">
-          <div className="col-md-5">
-            <h2 className="h5">Veterinaria San Marcos</h2>
-            <p className="small mb-0 text-white-50">
-              Atención veterinaria simple y cercana para mascotas en Rancagua, Chile.
+          <div className="col-lg-4">
+            <div className="d-flex align-items-center gap-2 mb-3">
+              <img src="/img/logo.jpg" alt="" width="44" height="44" className="rounded-circle bg-white" />
+              <span className="h5 mb-0 text-white">{CLINICA.nombre}</span>
+            </div>
+            <p className="small mb-0">
+              Atención veterinaria cercana y productos para perros, gatos, conejos y aves en Rancagua.
             </p>
           </div>
-          <div className="col-6 col-md-3">
-            <h2 className="h6">Tienda</h2>
-            <ul className="list-unstyled small">
-              <li><Link className="link-light" to="/productos">Productos</Link></li>
-              <li><Link className="link-light" to="/ofertas">Ofertas</Link></li>
-              <li><Link className="link-light" to="/categorias">Categorías</Link></li>
+          <nav className="col-6 col-lg-2" aria-label="Tienda">
+            <h2 className="footer-titulo">Tienda</h2>
+            <ul className="list-unstyled small mb-0">
+              {TIENDA.map((enlace) => (
+                <li key={enlace.a}>
+                  <Link to={enlace.a}>{enlace.texto}</Link>
+                </li>
+              ))}
             </ul>
-          </div>
-          <div className="col-6 col-md-4">
-            <h2 className="h6">Información</h2>
-            <ul className="list-unstyled small">
-              <li><Link className="link-light" to="/nosotros">Nosotros</Link></li>
-              <li><Link className="link-light" to="/blog">Blog</Link></li>
-              <li><Link className="link-light" to="/contacto">Contacto</Link></li>
+          </nav>
+          <nav className="col-6 col-lg-2" aria-label="Ayuda">
+            <h2 className="footer-titulo">Ayuda</h2>
+            <ul className="list-unstyled small mb-0">
+              {AYUDA.map((enlace) => (
+                <li key={enlace.a}>
+                  <Link to={enlace.a}>{enlace.texto}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="col-lg-4">
+            <h2 className="footer-titulo">Visítanos</h2>
+            <ul className="list-unstyled small mb-0 footer-datos">
+              <li>
+                <Icono nombre="ubicacion" tamano={18} />
+                <span>{CLINICA.direccion}</span>
+              </li>
+              <li>
+                <Icono nombre="telefono" tamano={18} />
+                <a href={`tel:${CLINICA.telefono.replaceAll(' ', '')}`}>{CLINICA.telefono}</a>
+              </li>
+              <li>
+                <Icono nombre="correo" tamano={18} />
+                <a href={`mailto:${CLINICA.correo}`}>{CLINICA.correo}</a>
+              </li>
+              <li>
+                <Icono nombre="reloj" tamano={18} />
+                <span>{CLINICA.horario}</span>
+              </li>
             </ul>
           </div>
         </div>
-        <hr className="border-secondary" />
-        <p className="small text-center text-white-50 mb-0">&copy; 2026 Proyecto académico DSY1104</p>
+      </div>
+      <div className="footer-base">
+        <div className="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 py-3 small">
+          <p className="mb-0">&copy; 2026 {CLINICA.nombre} · Proyecto académico DSY1104</p>
+          <p className="mb-0 d-flex align-items-center gap-2">
+            Pagas con
+            <span className="footer-pago">Débito</span>
+            <span className="footer-pago">Crédito</span>
+          </p>
+        </div>
       </div>
     </footer>
   )
