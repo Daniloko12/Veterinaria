@@ -6,13 +6,13 @@ import Boton from '../../componentes/atomos/Boton'
 import BotonEnlace from '../../componentes/atomos/BotonEnlace'
 import Insignia from '../../componentes/atomos/Insignia'
 import Precio from '../../componentes/atomos/Precio'
-import Aviso from '../../componentes/moleculas/Aviso'
+import AvisoCarritoFlotante from '../../componentes/moleculas/AvisoCarritoFlotante'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
+import FotoConZoom from '../../componentes/moleculas/FotoConZoom'
 import RutaNavegacion from '../../componentes/moleculas/RutaNavegacion'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
 import { useAgregarAlCarrito } from '../../hooks/useAgregarAlCarrito'
 import { REFRESCO, useCargar } from '../../hooks/useCargar'
-import Imagen from '../../componentes/atomos/Imagen'
 
 interface VistaDetalleProps {
   id: number
@@ -73,7 +73,7 @@ function VistaDetalle({ id }: VistaDetalleProps) {
 
       <div className="row g-4 mb-5">
         <div className="col-md-6">
-          <Imagen src={producto.imagen} alt={producto.nombre} className="img-fluid rounded border bg-white imagen-detalle" />
+          <FotoConZoom src={producto.imagen} alt={producto.nombre} />
         </div>
         <div className="col-md-6">
           {producto.categoriaNombre && (
@@ -82,7 +82,7 @@ function VistaDetalle({ id }: VistaDetalleProps) {
           <h1 className="h2 mt-1">{producto.nombre}</h1>
           <p className="small text-muted">Código: {producto.codigo}</p>
           <p className="fs-4 mb-1">
-            <Precio precio={producto.precio} descuento={producto.descuento} />
+            <Precio precio={producto.precio} descuento={producto.descuento} mostrarAhorro />
           </p>
           {producto.descuento > 0 && <Insignia texto={`Oferta -${producto.descuento}%`} color="danger" />}
           <p className="mt-3">{producto.descripcion}</p>
@@ -115,7 +115,7 @@ function VistaDetalle({ id }: VistaDetalleProps) {
             />
           </div>
 
-          <Aviso mensaje={aviso?.mensaje} tipo={aviso?.tipo} onCerrar={cerrarAviso} />
+          <AvisoCarritoFlotante aviso={aviso} onCerrar={cerrarAviso} />
           <BotonEnlace a="/productos" texto="Volver al catálogo" variante="outline-secondary" />
         </div>
       </div>

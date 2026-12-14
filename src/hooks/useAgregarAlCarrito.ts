@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import type { Producto } from '../tipos'
 import { useCarrito } from './useCarrito'
 
 export interface AvisoCarrito {
   tipo: 'success' | 'warning'
   mensaje: string
+  /** Producto que se intentó añadir (para mostrar su foto y nombre en el aviso flotante) */
+  producto?: Producto
 }
 
 /** Agrega productos al carrito y entrega un aviso para mostrar en pantalla */
@@ -16,14 +18,12 @@ export function useAgregarAlCarrito() {
     const agregado = agregarProducto(producto, cantidad)
     setAviso(
       agregado
-        ? { tipo: 'success', mensaje: `"${producto.nombre}" se añadió al carrito` }
-        : { tipo: 'warning', mensaje: `No hay stock suficiente de "${producto.nombre}"` },
+        ? { tipo: 'success', mensaje: `"${producto.nombre}" se añadió al carrito`, producto }
+        : { tipo: 'warning', mensaje: `No hay stock suficiente de "${producto.nombre}"`, producto },
     )
   }
 
-  function cerrarAviso() {
-    setAviso(null)
-  }
+  const cerrarAviso = useCallback(() => setAviso(null), [])
 
   return { aviso, agregar, cerrarAviso }
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCarrito } from '../../hooks/useCarrito'
 import { useNoLeidos } from '../../hooks/useNoLeidos'
@@ -22,6 +22,19 @@ function Navbar() {
   const [menuAbierto, setMenuAbierto] = useState(false)
   const { sesion, esPersonal, tieneRol, cerrarSesion } = useSesion()
   const { total, cantidadTotal } = useCarrito()
+
+  // El botón del carrito da un saltito cada vez que aumenta la cantidad de productos
+  const [saltando, setSaltando] = useState(false)
+  const cantidadAnterior = useRef(cantidadTotal)
+  useEffect(() => {
+    if (cantidadTotal > cantidadAnterior.current) {
+      setSaltando(true)
+      const temporizador = window.setTimeout(() => setSaltando(false), 600)
+      cantidadAnterior.current = cantidadTotal
+      return () => window.clearTimeout(temporizador)
+    }
+    cantidadAnterior.current = cantidadTotal
+  }, [cantidadTotal])
   const { noLeidos, pendientes } = useNoLeidos()
   const navigate = useNavigate()
 
@@ -121,7 +134,7 @@ function Navbar() {
                 </ul>
                 <Link
                   to="/carrito"
-                  className="btn btn-success btn-sm text-nowrap align-self-start align-self-lg-center"
+                  className={`btn btn-success btn-sm text-nowrap align-self-start align-self-lg-center ${saltando ? 'carrito-salta' : ''}`.trim()}
                   onClick={cerrarMenu}
                   aria-label={`Carrito: ${cantidadTotal} productos, total ${formatearPrecio(total)}`}
                 >
