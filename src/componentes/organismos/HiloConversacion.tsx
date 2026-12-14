@@ -165,16 +165,18 @@ function HiloConversacion({
           </div>
           <div className="d-flex flex-wrap align-items-center gap-2">
             <InsigniaConversacion estado={conversacion.estado} vista={vista} />
-            {cerrada ? (
-              <Boton texto="Reabrir" variante="outline-secondary" tamano="sm" onClick={() => cambiarEstado('abierta')} />
-            ) : (
-              <Boton
-                texto="Marcar como resuelta"
-                variante="outline-success"
-                tamano="sm"
-                onClick={() => cambiarEstado('cerrada')}
-              />
-            )}
+            {/* Dar el caso por resuelto o reabrirlo es tarea del personal; el cliente solo conversa */}
+            {vista === 'personal' &&
+              (cerrada ? (
+                <Boton texto="Reabrir" variante="outline-secondary" tamano="sm" onClick={() => cambiarEstado('abierta')} />
+              ) : (
+                <Boton
+                  texto="Marcar como resuelta"
+                  variante="outline-success"
+                  tamano="sm"
+                  onClick={() => cambiarEstado('cerrada')}
+                />
+              ))}
             {puedeEliminar &&
               (confirmarEliminar ? (
                 <span className="d-inline-flex align-items-center gap-1 small">
@@ -226,7 +228,9 @@ function HiloConversacion({
         <Aviso mensaje={errorAccion} tipo="danger" onCerrar={() => setErrorAccion('')} />
         {cerrada && (
           <p className="small text-muted mb-2">
-            Esta conversación está cerrada. Si escribes un mensaje, se vuelve a abrir.
+            {vista === 'cliente'
+              ? 'La tienda dio esta consulta por resuelta. Si necesitas algo más, escribe y se vuelve a abrir.'
+              : 'Esta conversación está cerrada. Si el cliente o tú escriben un mensaje, se vuelve a abrir.'}
           </p>
         )}
         {vista === 'personal' && respuestasRapidas.length > 0 && (
