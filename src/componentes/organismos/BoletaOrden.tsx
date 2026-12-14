@@ -19,7 +19,7 @@ function Dato({ etiqueta, valor }: DatoProps) {
   return (
     <div className="col-sm-6 col-lg-4">
       <dt className="small text-muted fw-normal">{etiqueta}</dt>
-      <dd className="bg-light border rounded px-2 py-1">{valor || '—'}</dd>
+      <dd className="bg-body-tertiary border rounded px-2 py-1">{valor || '—'}</dd>
     </div>
   )
 }
@@ -31,7 +31,7 @@ function BoletaOrden({ orden, titulo = 'Boleta electrónica' }: BoletaOrdenProps
   const pagada = estaPagada(orden)
 
   return (
-    <article className="boleta-imprimible border rounded p-3 p-md-4 bg-white" aria-label={titulo}>
+    <article className="boleta-imprimible border rounded p-3 p-md-4 bg-body" aria-label={titulo}>
       <header className="d-flex flex-wrap justify-content-between gap-2 border-bottom pb-3 mb-3">
         <div>
           <p className="h5 mb-0">Veterinaria San Marcos</p>

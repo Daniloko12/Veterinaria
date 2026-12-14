@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { listarCategorias, listarProductos } from '../../api/productosApi'
-import Aviso from '../../componentes/moleculas/Aviso'
+import AvisoCarritoFlotante from '../../componentes/moleculas/AvisoCarritoFlotante'
 import CardCategoria from '../../componentes/moleculas/CardCategoria'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
@@ -53,7 +53,7 @@ function Categorias() {
         <section>
           <h2 className="h3">{seleccionada.nombre}</h2>
           <p className="text-muted">{seleccionada.descripcion}</p>
-          <Aviso mensaje={aviso?.mensaje} tipo={aviso?.tipo} onCerrar={cerrarAviso} />
+          <AvisoCarritoFlotante aviso={aviso} onCerrar={cerrarAviso} />
           <ListaProductos
             productos={productosCategoria}
             onAgregar={agregar}

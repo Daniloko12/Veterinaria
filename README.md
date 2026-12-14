@@ -65,6 +65,10 @@ src/
 - Nosotros con video embebido y Contacto con el mapa de la clínica
 - Contacto con lista de motivos frecuentes para el asunto e ilustración animada (SVG y CSS propios)
 - Ruta de navegación (Productos › Categoría › Producto) en el detalle de productos y del blog
+- Footer con datos de la clínica, franja de beneficios en el inicio y página de preguntas frecuentes
+- Tarjetas con zoom, aviso de últimas unidades y monto ahorrado; aviso flotante al añadir al carrito; lupa en la foto del detalle
+- Título de la pestaña según la página y botón para volver arriba
+- Modo oscuro (Bootstrap 5.3, `data-bs-theme`), que se recuerda en el navegador
 - Diseño responsivo para celular, tableta y computador
 
 ## Créditos de imágenes

@@ -33,6 +33,7 @@ import Checkout from './paginas/tienda/Checkout'
 import CompraExitosa from './paginas/tienda/CompraExitosa'
 import CompraFallida from './paginas/tienda/CompraFallida'
 import Contacto from './paginas/tienda/Contacto'
+import PreguntasFrecuentes from './paginas/tienda/PreguntasFrecuentes'
 import DetalleBlog from './paginas/tienda/DetalleBlog'
 import DetalleCompra from './paginas/tienda/DetalleCompra'
 import DetalleProducto from './paginas/tienda/DetalleProducto'
@@ -76,6 +77,7 @@ function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<DetalleBlog />} />
           <Route path="/contacto" element={<Contacto />} />
+          <Route path="/preguntas-frecuentes" element={<PreguntasFrecuentes />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/login" element={<Login />} />
 

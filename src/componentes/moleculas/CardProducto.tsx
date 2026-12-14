@@ -13,8 +13,12 @@ interface CardProductoProps {
   onAgregar?: (producto: Producto) => void
 }
 
+/** Con esta cantidad o menos se avisa "Últimas unidades" */
+export const POCAS_UNIDADES = 5
+
 function CardProducto({ producto, categoria, onAgregar }: CardProductoProps) {
   const sinStock = producto.stock <= 0
+  const quedanPocas = !sinStock && producto.stock <= POCAS_UNIDADES
 
   return (
     <article className="card h-100 shadow-sm card-producto">
@@ -22,13 +26,20 @@ function CardProducto({ producto, categoria, onAgregar }: CardProductoProps) {
         <Insignia texto={`-${producto.descuento}%`} color="danger" clase="position-absolute top-0 start-0 m-2" />
       )}
 
-      <Imagen src={producto.imagen} className="card-img-top" alt={producto.nombre} />
+      {quedanPocas && (
+        <Insignia texto="Últimas unidades" color="warning" clase="position-absolute top-0 end-0 m-2" />
+      )}
+
+      {/* La foto va dentro de un marco para que el zoom al pasar el mouse no se salga de la tarjeta */}
+      <div className="card-producto-foto">
+        <Imagen src={producto.imagen} className="card-img-top" alt={producto.nombre} />
+      </div>
 
       <div className="card-body d-flex flex-column">
         {categoria && <small className="text-muted text-uppercase">{categoria}</small>}
         <h3 className="card-title h6">{producto.nombre}</h3>
         <p className="card-text mb-1">
-          <Precio precio={producto.precio} descuento={producto.descuento} />
+          <Precio precio={producto.precio} descuento={producto.descuento} mostrarAhorro />
         </p>
         <p className="card-text small text-muted">
           {sinStock ? 'Sin stock' : `Stock disponible: ${producto.stock}`}

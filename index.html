@@ -6,6 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Veterinaria San Marcos - Rancagua. Productos y cuidados para tu mascota." />
     <title>Veterinaria San Marcos</title>
+    <script>
+      // Aplica el modo oscuro guardado antes de dibujar la página
+      try {
+        if (localStorage.getItem('vsm_tema') === 'oscuro') document.documentElement.setAttribute('data-bs-theme', 'dark')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

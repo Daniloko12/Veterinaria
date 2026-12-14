@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { listarCategorias, listarProductos } from '../../api/productosApi'
-import Aviso from '../../componentes/moleculas/Aviso'
+import AvisoCarritoFlotante from '../../componentes/moleculas/AvisoCarritoFlotante'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import FiltrosProductos from '../../componentes/organismos/FiltrosProductos'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
@@ -52,7 +52,7 @@ function Productos() {
             Mostrando {resultado.length} de {productos.length} productos
           </p>
 
-          <Aviso mensaje={aviso?.mensaje} tipo={aviso?.tipo} onCerrar={cerrarAviso} />
+          <AvisoCarritoFlotante aviso={aviso} onCerrar={cerrarAviso} />
 
           <ListaProductos
             productos={resultado}

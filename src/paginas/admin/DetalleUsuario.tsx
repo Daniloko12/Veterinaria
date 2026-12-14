@@ -98,7 +98,7 @@ function DetalleUsuario() {
         ) : (
           <>
             <p className="text-muted">Total gastado: {formatearPrecio(totalGastado)}</p>
-            <div className="table-responsive bg-white rounded shadow-sm">
+            <div className="table-responsive bg-body rounded shadow-sm">
               <table className="table align-middle mb-0">
                 <thead>
                   <tr>

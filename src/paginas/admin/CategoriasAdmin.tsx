@@ -46,7 +46,7 @@ function CategoriasAdmin() {
       <Aviso mensaje={aviso?.mensaje} tipo={aviso?.tipo} onCerrar={() => setAviso(null)} />
       <EstadoCarga cargando={cargando} error={error} onReintentar={recargar} />
 
-      <div className="table-responsive bg-white rounded shadow-sm">
+      <div className="table-responsive bg-body rounded shadow-sm">
         <table className="table align-middle mb-0">
           <thead>
             <tr>

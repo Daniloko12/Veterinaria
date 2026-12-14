@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCarrito } from '../../hooks/useCarrito'
 import { useNoLeidos } from '../../hooks/useNoLeidos'
 import { useSesion } from '../../hooks/useSesion'
+import { useTema } from '../../hooks/useTema'
 import { formatearPrecio } from '../../utilidades/formato'
 import Boton from '../atomos/Boton'
 import BotonEnlace from '../atomos/BotonEnlace'
+import BotonTema from '../atomos/BotonTema'
 import BarraBusqueda from '../moleculas/BarraBusqueda'
 
 const enlaces = [
@@ -22,6 +24,20 @@ function Navbar() {
   const [menuAbierto, setMenuAbierto] = useState(false)
   const { sesion, esPersonal, tieneRol, cerrarSesion } = useSesion()
   const { total, cantidadTotal } = useCarrito()
+  const { tema, alternarTema } = useTema()
+
+  // El botón del carrito da un saltito cada vez que aumenta la cantidad de productos
+  const [saltando, setSaltando] = useState(false)
+  const cantidadAnterior = useRef(cantidadTotal)
+  useEffect(() => {
+    if (cantidadTotal > cantidadAnterior.current) {
+      setSaltando(true)
+      const temporizador = window.setTimeout(() => setSaltando(false), 600)
+      cantidadAnterior.current = cantidadTotal
+      return () => window.clearTimeout(temporizador)
+    }
+    cantidadAnterior.current = cantidadTotal
+  }, [cantidadTotal])
   const { noLeidos, pendientes } = useNoLeidos()
   const navigate = useNavigate()
 
@@ -42,7 +58,7 @@ function Navbar() {
 
   return (
     <header>
-      <nav className="navbar navbar-expand-lg bg-white border-bottom shadow-sm" aria-label="Navegación principal">
+      <nav className="navbar navbar-expand-lg bg-body border-bottom shadow-sm" aria-label="Navegación principal">
         <div className="container">
           <Link className="navbar-brand d-flex align-items-center gap-2" to="/" onClick={cerrarMenu}>
             <img src="/img/logo.jpg" alt="" width="40" height="40" className="rounded-circle logo-marca" />
@@ -119,15 +135,18 @@ function Navbar() {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  to="/carrito"
-                  className="btn btn-success btn-sm text-nowrap align-self-start align-self-lg-center"
-                  onClick={cerrarMenu}
-                  aria-label={`Carrito: ${cantidadTotal} productos, total ${formatearPrecio(total)}`}
-                >
-                  Carrito {formatearPrecio(total)}{' '}
-                  <span className="badge text-bg-light">{cantidadTotal}</span>
-                </Link>
+                <div className="d-flex gap-2 align-items-center align-self-start align-self-lg-center">
+                  <BotonTema oscuro={tema === 'oscuro'} onAlternar={alternarTema} />
+                  <Link
+                    to="/carrito"
+                    className={`btn btn-success btn-sm text-nowrap ${saltando ? 'carrito-salta' : ''}`.trim()}
+                    onClick={cerrarMenu}
+                    aria-label={`Carrito: ${cantidadTotal} productos, total ${formatearPrecio(total)}`}
+                  >
+                    Carrito {formatearPrecio(total)}{' '}
+                    <span className="badge text-bg-light">{cantidadTotal}</span>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

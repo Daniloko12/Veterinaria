@@ -1,10 +1,11 @@
 import { listarArticulos } from '../../api/blogApi'
 import { listarCategorias, listarProductos } from '../../api/productosApi'
 import BotonEnlace from '../../componentes/atomos/BotonEnlace'
-import Aviso from '../../componentes/moleculas/Aviso'
+import AvisoCarritoFlotante from '../../componentes/moleculas/AvisoCarritoFlotante'
 import CardCategoria from '../../componentes/moleculas/CardCategoria'
 import CardNovedad from '../../componentes/moleculas/CardNovedad'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
+import FranjaBeneficios from '../../componentes/moleculas/FranjaBeneficios'
 import Carrusel, { type Diapositiva } from '../../componentes/organismos/Carrusel'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
 import { useAgregarAlCarrito } from '../../hooks/useAgregarAlCarrito'
@@ -66,6 +67,7 @@ function Inicio() {
   return (
     <div className="container">
       <Carrusel diapositivas={diapositivas} />
+      <FranjaBeneficios />
 
       <section className="text-center my-5">
         <h1 className="display-6 fw-semibold">Veterinaria San Marcos</h1>
@@ -113,7 +115,7 @@ function Inicio() {
           <h2 className="h4 mb-0">Ofertas destacadas</h2>
           <BotonEnlace a="/ofertas" texto="Ver todas" variante="link" />
         </div>
-        <Aviso mensaje={aviso?.mensaje} tipo={aviso?.tipo} onCerrar={cerrarAviso} />
+        <AvisoCarritoFlotante aviso={aviso} onCerrar={cerrarAviso} />
         <ListaProductos productos={destacados} categorias={categorias} onAgregar={agregar} />
       </section>
 
