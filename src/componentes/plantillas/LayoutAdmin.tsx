@@ -27,7 +27,7 @@ function LayoutAdmin() {
 
       <div className="container-fluid">
         <div className="row">
-          <aside className="col-md-3 col-xl-2 bg-white border-end py-3 sidebar-admin">
+          <aside className="col-md-3 col-xl-2 bg-body border-end py-3 sidebar-admin">
             <SidebarAdmin onCerrarSesion={salir} />
           </aside>
           <main className="col-md-9 col-xl-10 py-4 px-md-4">

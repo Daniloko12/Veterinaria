@@ -75,7 +75,7 @@ function ProductosAdmin() {
         />
       </div>
 
-      <div className="table-responsive bg-white rounded shadow-sm">
+      <div className="table-responsive bg-body rounded shadow-sm">
         <table className="table align-middle mb-0">
           <thead>
             <tr>

@@ -67,7 +67,7 @@ function Ordenes() {
       {datos && visibles.length === 0 && <p className="alert alert-info">No hay órdenes para mostrar.</p>}
 
       {visibles.length > 0 && (
-        <div className="table-responsive bg-white rounded shadow-sm">
+        <div className="table-responsive bg-body rounded shadow-sm">
           <table className="table align-middle mb-0">
             <thead>
               <tr>
