@@ -12,7 +12,9 @@ describe("Contacto y Mis mensajes (cliente)", () => {
 
     escribir("Nombre", "Ana Rojas");
     escribir("Correo", "ana.rojas@gmail.com");
-    escribir("Asunto", "¿Venden arena para gatos?");
+    // "Otra consulta" muestra un campo para escribir el asunto
+    escribir("Asunto", "Otra consulta");
+    escribir("Escribe el asunto", "¿Venden arena para gatos?");
     escribir("Mensaje", "Quiero saber si tienen la de 1,8 kg.");
     fireEvent.click(screen.getByRole("button", { name: /Enviar/ }));
 
