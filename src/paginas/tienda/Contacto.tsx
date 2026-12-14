@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { enviarMensajeContacto } from '../../api/contactoApi'
 import BotonEnlace from '../../componentes/atomos/BotonEnlace'
+import IlustracionMascotas from '../../componentes/moleculas/IlustracionMascotas'
 import MapaUbicacion from '../../componentes/moleculas/MapaUbicacion'
 import FormularioContacto from '../../componentes/organismos/FormularioContacto'
 import { useSesion } from '../../hooks/useSesion'
@@ -58,8 +59,8 @@ function Contacto() {
           </div>
         </div>
 
-        <div className="col-lg-8">
-          <div className="card card-body shadow-sm p-4">
+        <div className="col-lg-8 d-flex flex-column gap-3">
+          <div className="card card-body shadow-sm p-4 flex-grow-0">
             {enviada ? (
               <div className="text-center py-4" role="status">
                 <div className="icono-exito mx-auto mb-3" aria-hidden="true">
@@ -122,6 +123,10 @@ function Contacto() {
                 />
               </>
             )}
+          </div>
+          {/* Decoración: ocupa el espacio que queda junto al mapa (solo en pantallas grandes) */}
+          <div className="card card-body shadow-sm flex-grow-1 d-none d-lg-flex justify-content-center">
+            <IlustracionMascotas />
           </div>
         </div>
       </div>

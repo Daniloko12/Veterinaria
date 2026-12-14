@@ -50,6 +50,165 @@ body {
   bottom: 2.5rem;
 }
 
+/* Ilustración de Contacto: perro y gato jugando con una pelota (SVG propio) */
+.mascotas-dibujo {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+}
+
+.mascotas-dibujo * {
+  transform-box: view-box;
+}
+
+/* La pelota va y viene (avance) mientras sube y baja (salto) y gira */
+.mascotas-avance {
+  animation: mascotas-avance 1.3s ease-in-out infinite alternate;
+}
+
+.mascotas-salto {
+  animation: mascotas-salto 1.3s infinite;
+}
+
+.mascotas-giro {
+  transform-origin: 345px 203px;
+  animation: mascotas-giro 1.3s linear infinite alternate;
+}
+
+.mascotas-sombra {
+  transform-origin: 345px 222px;
+  animation: mascotas-sombra 1.3s infinite;
+}
+
+.mascotas-cola-perro {
+  transform-origin: 118px 150px;
+  animation: mascotas-cola-perro 0.35s ease-in-out infinite alternate;
+}
+
+.mascotas-cabeza-perro {
+  transform-origin: 226px 176px;
+  animation: mascotas-cabeza-perro 2.6s ease-in-out infinite;
+}
+
+.mascotas-pata-gato {
+  transform-origin: 490px 189px;
+  animation: mascotas-pata-gato 2.6s ease-in-out infinite;
+}
+
+.mascotas-cola-gato {
+  transform-origin: 560px 204px;
+  animation: mascotas-cola-gato 1.6s ease-in-out infinite alternate;
+}
+
+.mascotas-cabeza-gato {
+  transform-origin: 476px 166px;
+  animation: mascotas-cabeza-gato 2.6s ease-in-out infinite;
+}
+
+@keyframes mascotas-avance {
+  from {
+    transform: translateX(-45px);
+  }
+  to {
+    transform: translateX(87px);
+  }
+}
+
+@keyframes mascotas-salto {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1);
+  }
+  50% {
+    transform: translateY(-80px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.4);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mascotas-sombra {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.14;
+  }
+  50% {
+    transform: scale(0.55);
+    opacity: 0.06;
+  }
+}
+
+@keyframes mascotas-giro {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(300deg);
+  }
+}
+
+@keyframes mascotas-cola-perro {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes mascotas-cabeza-perro {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  15%,
+  85% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes mascotas-pata-gato {
+  0%,
+  38%,
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+  46% {
+    transform: rotate(28deg);
+  }
+  53% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes mascotas-cola-gato {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes mascotas-cabeza-gato {
+  0%,
+  100% {
+    transform: rotate(4deg);
+  }
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascotas-dibujo * {
+    animation: none !important;
+  }
+}
+
 /* Tarjetas */
 .card-producto {
   position: relative;
