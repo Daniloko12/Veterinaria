@@ -13,6 +13,7 @@ import RutaNavegacion from '../../componentes/moleculas/RutaNavegacion'
 import ListaProductos from '../../componentes/organismos/ListaProductos'
 import { useAgregarAlCarrito } from '../../hooks/useAgregarAlCarrito'
 import { REFRESCO, useCargar } from '../../hooks/useCargar'
+import { useTituloPagina } from '../../hooks/useTituloPagina'
 
 interface VistaDetalleProps {
   id: number
@@ -32,6 +33,7 @@ async function cargarDetalle(id: number) {
 
 function VistaDetalle({ id }: VistaDetalleProps) {
   const { datos, cargando, error, recargar } = useCargar(() => cargarDetalle(id), { refrescarCada: REFRESCO.normal })
+  useTituloPagina(datos?.producto?.nombre)
   const [cantidad, setCantidad] = useState(1)
   const { aviso, agregar, cerrarAviso } = useAgregarAlCarrito()
 

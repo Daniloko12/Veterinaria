@@ -1,11 +1,13 @@
 import { Link, Outlet, useNavigate } from 'react-router-dom'
 import { useSesion } from '../../hooks/useSesion'
+import { useTituloSegunRuta } from '../../hooks/useTituloPagina'
 import SidebarAdmin from '../organismos/SidebarAdmin'
 
 // Estructura del panel de administracion: barra superior + menu lateral + contenido
 function LayoutAdmin() {
   const { sesion, cerrarSesion } = useSesion()
   const navigate = useNavigate()
+  useTituloSegunRuta()
 
   async function salir() {
     await cerrarSesion()

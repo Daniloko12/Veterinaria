@@ -5,6 +5,7 @@ import Imagen from '../../componentes/atomos/Imagen'
 import EstadoCarga from '../../componentes/moleculas/EstadoCarga'
 import RutaNavegacion from '../../componentes/moleculas/RutaNavegacion'
 import { REFRESCO, useCargar } from '../../hooks/useCargar'
+import { useTituloPagina } from '../../hooks/useTituloPagina'
 import { formatearFecha } from '../../utilidades/formato'
 
 async function cargarArticulo(id: number) {
@@ -18,6 +19,7 @@ function DetalleBlog() {
   const { datos, cargando, error, recargar } = useCargar(() => cargarArticulo(Number(id)), {
     refrescarCada: REFRESCO.normal,
   })
+  useTituloPagina(datos?.novedad.titulo)
 
   if (!cargando && !datos && error.includes('No existe')) {
     return (

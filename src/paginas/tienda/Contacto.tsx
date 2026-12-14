@@ -38,6 +38,9 @@ function Contacto() {
             ¿Tienes dudas sobre un producto, un pedido o quieres agendar una atención? Escríbenos y nuestro equipo te
             responderá.
           </p>
+          <p className="small">
+            ¿Una duda rápida? Revisa las <Link to="/preguntas-frecuentes">preguntas frecuentes</Link>.
+          </p>
           <div className="card card-body shadow-sm">
             <dl className="mb-0 datos-tienda">
               {DATOS_TIENDA.map((dato) => (

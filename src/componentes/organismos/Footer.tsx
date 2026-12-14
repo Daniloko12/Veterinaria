@@ -12,6 +12,7 @@ const TIENDA = [
 const AYUDA = [
   { texto: 'Mis compras', a: '/mis-compras' },
   { texto: 'Mis mensajes', a: '/mis-mensajes' },
+  { texto: 'Preguntas frecuentes', a: '/preguntas-frecuentes' },
   { texto: 'Contacto', a: '/contacto' },
   { texto: 'Nosotros', a: '/nosotros' },
 ]
